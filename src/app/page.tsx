@@ -1,5 +1,7 @@
 import { CalendarDays, Instagram, Linkedin, Mail, MapPin, Sparkles } from "lucide-react";
 import { ClubLogo } from "../components/club-logo";
+import { HeroPhotoCarousel } from "../components/hero-photo-carousel";
+import { InstagramSection } from "../components/instagram-section";
 import { PhotoSlot } from "../components/photo-slot";
 import { RevealEffects } from "../components/reveal-effects";
 import { SiteHeader } from "../components/site-header";
@@ -26,7 +28,7 @@ export default function HomePage() {
             </div>
           </div>
           <figure className="hero-figure">
-            <PhotoSlot label="Life at Rotaract" variant="hero-photo" />
+            <HeroPhotoCarousel />
             <figcaption><MapPin size={15} aria-hidden /> SAIT · Calgary, Alberta</figcaption>
           </figure>
         </section>
@@ -162,6 +164,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <InstagramSection />
 
         <section className="join-section" id="get-involved" aria-labelledby="join-title">
           <div className="shell join-inner">

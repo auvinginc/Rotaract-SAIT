@@ -40,8 +40,44 @@ AGENTS.md         Project conventions for future Codex sessions
 
 - Edit page copy, team information, and the footer in `src/app/page.tsx`. Update links, activities, projects, and events in `src/data/club.ts`.
 - When dates are confirmed, replace sample event entries with approved titles, categories, dates, times, venues, and Rubric links. Remove the `sample` flag from confirmed entries. Add an optional image with descriptive alt text.
-- To add photos, place approved club photographs in `public/images/`. Set the relevant `image` entry in `src/data/club.ts` for activities, projects, and events. For the hero and gallery, pass an `image` with `name`, `alt`, and responsive `sizes` to the relevant `PhotoSlot` in `src/app/page.tsx`. Use optimized JPEG or WebP files and check the crop on mobile and desktop.
+- To add photos, place approved club photographs in `public/images/`. Set the relevant `image` entry in `src/data/club.ts` for activities, projects, and events. For the hero and Club Life galleries, set the `image.name` and `image.alt` fields in `src/data/club.ts`. Use optimized JPEG or WebP files and check the crop on mobile and desktop.
 - Theme variables are in `src/app/globals.css`. The official PNG is in `public/logos/`. Its sampled cranberry is `#D22163`. The darker interface cranberry is `#BC1653`.
+
+## Hero photo carousel
+
+Set the three entries in `heroPhotos` in `src/data/club.ts` in their intended order. Add authentic photos under `public/images/` and set each entry’s `image.name` and `image.alt`. Entries without images use labeled placeholders.
+
+The desktop arrangement makes one rotation when it comes into view, then rests on the first photo. Afterward, click a card or select it with the keyboard to bring it to the front. Adjust `--rotation-duration` and the hold points in `orbit` in `src/components/hero-photo-carousel.module.css` to change the pacing. Set the duration to `0s` to skip the automatic rotation. The mobile slider uses scroll snap and does not rotate automatically.
+
+## Instagram homepage preview
+
+The Instagram section links to the club’s official profile. It displays a profile card whenever no posts are available. Use [`src/data/instagram.ts`](src/data/instagram.ts) to change the preview limit (one to four), switch to manual mode, or exclude a post by its permalink or shortcode.
+
+### Curated posts
+
+Add club-approved Instagram permalinks to `curated` in display order. Set `kind` to `photo`, `carousel`, or `reel`.
+
+- Place approved stills in `public/images/instagram/`. Set `thumbnail` to the corresponding `/images/instagram/...` path and provide descriptive `alt` text. For a carousel, use the first image or the approved cover.
+- For a Reel, set `video` to a club-owned `/videos/instagram/...` file in `public/videos/instagram/`. Use a small, web-optimized H.264 MP4 or WebM. Pair it with a cover or a still from the video so the card has a reliable preview while off-screen, in reduced-motion or data-saving mode, or when playback is blocked.
+- Cards without a still or with a failed image are omitted. If a curated post is archived or deleted, remove its entry or add it to `excluded`. Any separately stored local media can be removed from the project as well.
+
+The four curated posts use locally stored media supplied by the club. The gallery plays the full recruitment Reel in a silent, web-optimized version. Its cover uses a matching still, and the card links to the original Reel on Instagram.
+
+### Automatic feed with Meta Instagram Login
+
+1. Confirm that **@rotaractsait** is an Instagram Business or Creator account. This login method requires a Professional account. A linked Facebook Page is optional.
+2. Set up the Instagram product with **Instagram Login** in a Meta app. Add the club’s account to the app and authorize `instagram_business_basic`. Meta documents Standard Access for accounts you own or manage and have added to the app. Use Advanced Access and follow Meta’s review process if the app serves accounts outside that scope.
+3. Use Meta’s app setup or Business Login flow to generate an Instagram user access token for the club. If using Business Login, use the app’s configured HTTPS redirect URI and exchange the authorization code on a trusted server. Exchange the short-lived token for a long-lived one. Copy the Instagram-scoped user ID for the same account.
+4. Set `INSTAGRAM_USER_ID` and `INSTAGRAM_ACCESS_TOKEN` in `.env.local` or the host’s private server environment. Keep `mode` set to `automatic`. Restart local development or rebuild and redeploy with these variables available at build and runtime. Keep the token out of source control, browser code, and public environment variables.
+5. Refresh or replace the long-lived token before it expires. Meta describes a 60-day lifetime and a refresh endpoint for eligible, unexpired tokens. The site reads the token from server configuration and does not renew it.
+
+[Meta Instagram Login overview](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login) · [Business Login and token setup](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-instagram-login/business-login)
+
+The server reads the app-authorized account’s latest media from version `v26.0` of the Instagram Graph API. It refreshes on the next homepage request after 15 minutes and replaces the previous snapshot with the successful response. Posts that Meta stops returning drop out at that point. The media feed cannot tell whether a missing post was deleted, archived, or otherwise became unavailable. The cache is per server instance. Transient failures retry after two minutes and can serve the last successful snapshot for up to two hours from its original fetch. Access errors clear the snapshot when detected. After expiry, the page shows the profile card. With no credentials, automatic mode can display curated posts. Once connected, automatic mode selects posts only from the API feed, so a curated entry cannot reintroduce a removed post. Configured local media can supply a cover or a missing video for a matching post while Meta still returns that post.
+
+Cards link directly to the originals in a new tab. Only one mostly visible Reel can start a muted inline preview at a time. It loops while in view and pauses when it leaves view or a visitor selects Pause Reel previews. Reduced motion, supported data-saving preferences, and background tabs disable playback. The cover remains available if playback is blocked.
+
+For automatic posts, Meta provides photo URLs and carousel covers when available. Meta can omit Reel video URLs, including for licensed audio. API media requests go directly to Meta's CDN because signed URLs can expire. The gallery shows a cover-only card if Meta omits the video and skips entries without a usable still. [Meta media fields and limitations](https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media)
 
 ## Status and next steps
 

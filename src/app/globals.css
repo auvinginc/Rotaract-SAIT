@@ -203,38 +203,6 @@ main h3 { font-size: clamp(1.15rem, 2vw, 1.55rem); letter-spacing: -.04em; line-
 }
 
 .photo-status { font-size: .8125rem; font-weight: 600; }
-.hero-photo {
-  --photo-bg: #48162f;
-  --photo-ink: #ffe7f0;
-  --photo-line: #a45d7e;
-  min-height: clamp(21rem, 43vw, 34rem);
-  border: 1px solid #692447;
-  background:
-    linear-gradient(125deg, #6d2249 0%, transparent 50%),
-    var(--photo-bg);
-}
-
-.hero-photo:has(img) { background: var(--photo-bg); }
-.hero-photo:has(.photo-art)::before {
-  inset: clamp(.75rem, 2.2vw, 1.65rem);
-  width: auto;
-  aspect-ratio: auto;
-  border-color: #f3b4d04d;
-  border-radius: .35rem;
-}
-.hero-photo:has(.photo-art)::after {
-  inset: auto auto 0 50%;
-  width: max(31rem, 63%);
-  aspect-ratio: 1;
-  border-color: #f3b4d04d;
-  box-shadow: 0 0 0 clamp(1.4rem, 4vw, 3.25rem) #dc8fb521, 0 0 0 clamp(3rem, 8vw, 6.5rem) #dc8fb517;
-  transform: translate(-50%, 55%);
-}
-
-.hero-photo .photo-art { width: clamp(3.9rem, 6vw, 5.35rem); background: #56203c; }
-.hero-photo .photo-art svg { width: 42%; height: 42%; }
-.hero-photo .photo-label { inset: auto auto clamp(1.25rem, 3.2vw, 2.6rem) clamp(1.25rem, 3.2vw, 2.6rem); }
-
 @media (hover: hover) {
   .photo-slot:hover img, .activity:hover img { transform: scale(1.035); }
   .photo-slot:hover .photo-art, .activity:hover .photo-art { transform: scale(1.08); }
@@ -425,7 +393,6 @@ main h3 { font-size: clamp(1.15rem, 2vw, 1.55rem); letter-spacing: -.04em; line-
   .about-grid, .join-inner { grid-template-columns: 1fr; }
   .hero { padding-top: clamp(2.65rem, 8vw, 3.5rem); }
   .hero h1 { font-size: clamp(3.15rem, 13vw, 6.9rem); }
-  .hero-photo { min-height: 0; aspect-ratio: 1.28; }
   .hero-figure figcaption { margin-top: .65rem; }
   .activities-grid { grid-template-columns: 1fr; gap: 1.65rem; }
   .activity:nth-child(n) { margin-top: 0; }

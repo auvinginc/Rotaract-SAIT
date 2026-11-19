@@ -14,6 +14,12 @@ export const navigation = [
 
 export type ClubPhoto = { name: string; alt: string };
 
+export const heroPhotos: { label: string; image?: ClubPhoto }[] = [
+  { label: "Community volunteering" },
+  { label: "Fellowship and club socials" },
+  { label: "Campus activities and events" },
+];
+
 type Activity = {
   title: string;
   description: string;
