@@ -23,6 +23,7 @@ type Activity = {
 };
 
 type ImpactProject = {
+  id: string;
   title: string;
   description: string;
   photoLabel: string;
@@ -50,13 +51,17 @@ export const activities: Activity[] = [
   },
 ];
 
-export const impactProjects: ImpactProject[] = [
-  {
-    title: "Calgary Food Bank",
-    description:
-      "Club members volunteered in the warehouse, picking and packing grocery orders for distribution.",
-    photoLabel: "Food bank volunteering",
-  },
+export const featuredImpactProject: ImpactProject = {
+  id: "calgary-food-bank",
+  title: "Calgary Food Bank",
+  description: "Club members pitched in at the warehouse, picking and packing grocery orders for distribution.",
+  photoLabel: "Food bank volunteering",
+};
+
+export const clubLifePhotos: { label: string; tone?: string; image?: ClubPhoto }[] = [
+  { label: "Campus gatherings", tone: "tone-1" },
+  { label: "Club socials" },
+  { label: "Team activities", tone: "tone-2" },
 ];
 
 type ClubEvent = {

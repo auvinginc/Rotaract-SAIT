@@ -3,7 +3,7 @@ import { ClubLogo } from "../components/club-logo";
 import { PhotoSlot } from "../components/photo-slot";
 import { RevealEffects } from "../components/reveal-effects";
 import { SiteHeader } from "../components/site-header";
-import { activities, events, impactProjects, instagramUrl, navigation, rubricUrl } from "../data/club";
+import { activities, clubLifePhotos, events, featuredImpactProject, instagramUrl, navigation, rubricUrl } from "../data/club";
 
 export default function HomePage() {
   return (
@@ -72,49 +72,59 @@ export default function HomePage() {
         </section>
 
         <section className="impact-section" id="impact" aria-labelledby="impact-title">
-          <div className="shell section impact-inner">
-            <div className="impact-intro" data-reveal>
-              <p className="eyebrow">Community impact</p>
-              <h2 id="impact-title">Small actions.<br /><em>Meaningful impact.</em></h2>
+          <div className="shell impact-inner">
+            <div className="preview-intro">
+              <div>
+                <p className="eyebrow">Community impact</p>
+                <h2 id="impact-title">Small actions. <em>Meaningful impact.</em></h2>
+              </div>
+              <div className="preview-summary">
+                <p>We give back to Calgary through hands-on volunteering. Here’s a look at one of our shifts.</p>
+                <a className="button button-outline impact-link" href={`#${featuredImpactProject.id}`}>Explore Our Impact</a>
+              </div>
             </div>
-            <div className="impact-projects">
-              {impactProjects.map((project) => (
-                <article className="project" key={project.title} data-reveal>
-                  <PhotoSlot
-                    label={project.photoLabel}
-                    variant="impact-photo"
-                    image={project.image && { ...project.image, sizes: "(max-width: 830px) 95vw, (max-width: 1344px) 82vw, 1070px" }}
-                  />
-                  <div className="project-copy">
-                    <p className="eyebrow">Volunteer project</p>
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <article className="impact-feature" aria-labelledby={featuredImpactProject.id}>
+              <PhotoSlot
+                label={featuredImpactProject.photoLabel}
+                variant="impact-photo"
+                image={featuredImpactProject.image && {
+                  ...featuredImpactProject.image,
+                  sizes: "(max-width: 752px) 92vw, (max-width: 1344px) 82vw, 1090px",
+                }}
+              />
+              <div className="impact-story">
+                <h3 id={featuredImpactProject.id} tabIndex={-1}>{featuredImpactProject.title}</h3>
+                <p>{featuredImpactProject.description}</p>
+              </div>
+            </article>
           </div>
         </section>
 
-        <section className="shell section life-section" id="life" aria-labelledby="life-title">
-          <div className="life-intro" data-reveal>
+        <section className="shell life-section" id="life" aria-labelledby="life-title">
+          <div className="preview-intro">
             <div>
               <p className="eyebrow">Life at Rotaract</p>
               <h2 id="life-title">Good things happen <em>together.</em></h2>
             </div>
-            <div className="life-copy">
-              <p>From campus events and club socials to team volunteer shifts, there are plenty of ways to meet students and spend time together.</p>
-              <a className="text-link" href={instagramUrl}><Instagram size={19} aria-hidden /> Follow @rotaractsait</a>
+            <div className="preview-summary">
+              <p>Meet students from across campus, build friendships at club socials, and practise leadership by working together on projects.</p>
+              <a className="button button-outline life-link" href={instagramUrl}>
+                <Instagram size={17} aria-hidden /> Discover Club Life <span className="sr-only">on Instagram</span>
+              </a>
             </div>
           </div>
           <div className="life-gallery">
-            <div className="life-feature" data-reveal>
-              <PhotoSlot label="Campus gatherings" variant="life-photo tone-1" />
-            </div>
-            <div className="life-side" data-reveal>
-              <PhotoSlot label="Club socials" variant="life-photo" />
-              <PhotoSlot label="Team activities" variant="life-photo tone-2" />
-            </div>
+            {clubLifePhotos.map(({ label, tone, image }, index) => (
+              <PhotoSlot
+                key={label}
+                label={label}
+                variant={`life-photo${index === 0 ? "" : " life-photo-secondary"}${tone ? ` ${tone}` : ""}`}
+                image={image && {
+                  ...image,
+                  sizes: index === 0 ? "(max-width: 752px) 92vw, (max-width: 1344px) 56vw, 750px" : "(max-width: 1344px) 38vw, 495px",
+                }}
+              />
+            ))}
           </div>
         </section>
 
