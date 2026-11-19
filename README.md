@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open [the local homepage](http://localhost:3000).
+Open [the local homepage](http://127.0.0.1:3001).
 
 ## Verification and production
 

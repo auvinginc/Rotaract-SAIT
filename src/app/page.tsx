@@ -14,7 +14,10 @@ export default function HomePage() {
         <section className="hero shell" id="home" aria-labelledby="hero-title">
           <div className="hero-copy">
             <p className="eyebrow hero-eyebrow"><span /> Student-led service in Calgary</p>
-            <h1 id="hero-title">Connect.<br />Serve.<br /><em>Grow.</em></h1>
+            <h1 id="hero-title">
+              <span className="hero-title-line">Connect.</span>{" "}
+              <span className="hero-title-line">Serve. <em>Grow.</em></span>
+            </h1>
             <p className="hero-lead">More than a club. A community making an impact.</p>
             <p className="hero-description">Connect with people, develop leadership skills, and make a meaningful difference through service and community involvement at SAIT.</p>
             <div className="hero-actions">
@@ -80,7 +83,7 @@ export default function HomePage() {
                   <PhotoSlot
                     label={project.photoLabel}
                     variant="impact-photo"
-                    image={project.image && { ...project.image, sizes: "(max-width: 752px) 90vw, 810px" }}
+                    image={project.image && { ...project.image, sizes: "(max-width: 830px) 95vw, (max-width: 1344px) 82vw, 1070px" }}
                   />
                   <div className="project-copy">
                     <p className="eyebrow">Volunteer project</p>
@@ -94,15 +97,24 @@ export default function HomePage() {
         </section>
 
         <section className="shell section life-section" id="life" aria-labelledby="life-title">
-          <div className="life-copy" data-reveal>
-            <p className="eyebrow">Life at Rotaract</p>
-            <h2 id="life-title">Good things happen <em>together.</em></h2>
-            <p>From campus events and club socials to team volunteer shifts, there are plenty of ways to meet students and spend time together.</p>
-            <a className="text-link" href={instagramUrl}><Instagram size={19} aria-hidden /> Follow @rotaractsait</a>
+          <div className="life-intro" data-reveal>
+            <div>
+              <p className="eyebrow">Life at Rotaract</p>
+              <h2 id="life-title">Good things happen <em>together.</em></h2>
+            </div>
+            <div className="life-copy">
+              <p>From campus events and club socials to team volunteer shifts, there are plenty of ways to meet students and spend time together.</p>
+              <a className="text-link" href={instagramUrl}><Instagram size={19} aria-hidden /> Follow @rotaractsait</a>
+            </div>
           </div>
-          <div className="life-gallery" data-reveal>
-            <PhotoSlot label="Campus gatherings" variant="life-photo tone-1" />
-            <PhotoSlot label="Team activities" variant="life-photo tone-2" />
+          <div className="life-gallery">
+            <div className="life-feature" data-reveal>
+              <PhotoSlot label="Campus gatherings" variant="life-photo tone-1" />
+            </div>
+            <div className="life-side" data-reveal>
+              <PhotoSlot label="Club socials" variant="life-photo" />
+              <PhotoSlot label="Team activities" variant="life-photo tone-2" />
+            </div>
           </div>
         </section>
 
@@ -118,7 +130,7 @@ export default function HomePage() {
               </div>
               <a className="button button-outline" href={rubricUrl}>View All Events</a>
             </div>
-            <div className="event-list" data-reveal>
+            <div className="event-list">
               {events.map((event) => (
                 <article className="event" key={event.title}>
                   {event.image ? (
@@ -142,7 +154,7 @@ export default function HomePage() {
         </section>
 
         <section className="join-section" id="get-involved" aria-labelledby="join-title">
-          <div className="shell join-inner" data-reveal>
+          <div className="shell join-inner">
             <div>
               <p className="eyebrow">Get involved</p>
               <h2 id="join-title">Your next opportunity<br /> <em>starts here.</em></h2>

@@ -15,7 +15,10 @@ export function PhotoSlot({ label, variant = "", image }: PhotoSlotProps) {
       ) : (
         <>
           <div className="photo-art" aria-hidden="true"><ImageIcon size={30} strokeWidth={1.35} /></div>
-          <span className="photo-label">{label} <span>·</span> Photo placeholder</span>
+          <div className="photo-label">
+            <span>{label}</span>
+            <span className="photo-status">Photo placeholder</span>
+          </div>
         </>
       )}
     </div>
