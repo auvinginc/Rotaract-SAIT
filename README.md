@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open [the local homepage](http://127.0.0.1:3001).
+Open the [local homepage](http://127.0.0.1:3001) or the [About page](http://127.0.0.1:3001/about).
 
 ## Verification and production
 
@@ -30,15 +30,18 @@ The stack uses Next.js App Router, React, TypeScript, Tailwind CSS, Lucide icons
 public/
   logos/          Official Rotaract Club of SAIT PNG
 src/
-  app/            Homepage, site metadata, and theme styles
-  components/     Logo, navigation, photo slots, and scroll effects
-  data/           Navigation, links, activities, projects, and events
+  app/            Homepage, About page, site metadata, and theme styles
+  components/     Logo, shared navigation and footer, photo slots, and scroll effects
+  data/           Club content, executive profiles, and Instagram configuration
 AGENTS.md         Project conventions for future Codex sessions
 ```
 
 ## Updating content
 
-- Edit page copy, team information, and the footer in `src/app/page.tsx`. Update links, activities, projects, and events in `src/data/club.ts`.
+- Edit homepage copy in `src/app/page.tsx` and About copy in `src/app/about/page.tsx`. Update common links, activities, projects, and events in `src/data/club.ts`.
+- Update the executive term, roster, and About photo slots in `src/data/about.ts`. Add approved portrait files under `public/images/` and set each portrait’s `name` and `alt`. Include bios, programs of study, and LinkedIn URLs once approved. Visitors can reach the directory at `/about#our-team`.
+- Manage Community Impact initiatives and organizations in `src/data/impact.ts`. The directory includes published initiatives and loads additional results in batches. The showcase uses featured initiatives in display order. Set each initiative’s organization IDs to connect the records. Put approved photos under `public/images/` and include a source and period for any verified metric. Add a current organization logo and set its approval to `approved` once permission is confirmed.
+- Before public launch, confirm Rotaract SAIT’s Ronald McDonald House Alberta dinner volunteering details with the club. The organization’s public site verifies its volunteer program.
 - When dates are confirmed, replace sample event entries with approved titles, categories, dates, times, venues, and Rubric links. Remove the `sample` flag from confirmed entries. Add an optional image with descriptive alt text.
 - To add photos, place approved club photographs in `public/images/`. Set the relevant `image` entry in `src/data/club.ts` for activities, projects, and events. For the hero and Club Life galleries, set the `image.name` and `image.alt` fields in `src/data/club.ts`. Use optimized JPEG or WebP files and check the crop on mobile and desktop.
 - Theme variables are in `src/app/globals.css`. The official PNG is in `public/logos/`. Its sampled cranberry is `#D22163`. The darker interface cranberry is `#BC1653`.
@@ -81,9 +84,13 @@ For automatic posts, Meta provides photo URLs and carousel covers when available
 
 ## Status and next steps
 
-The homepage is ready for local review. Photo slots, event previews, executive profiles, the club email, and LinkedIn are marked as placeholders. Membership and the event-list link point to the club’s Rubric URL. Verify the public Rubric flow before launch.
+The Events page is available at `/events`, with shareable details at `/events/<slug>`. Add confirmed events and editable categories in `src/data/events.ts`. Keep each slug and internal ID stable when the title or schedule changes. Store timed events as ISO timestamps with offsets or UTC and supply their display timezone. All-day events use local date strings and an exclusive end date. Local development fixtures demonstrate the layouts without entering production listings or downloads. The homepage uses real upcoming events when available and falls back to its labeled editorial previews.
 
-After homepage review, planned additions include About and Executive Team pages, event details, a project gallery, volunteer opportunities, announcements, and contact information. Membership can continue through Rubric. Member resources and ClubRunner integration can be evaluated separately.
+The server-side event repository is the boundary for replacing the current data source. Its public projections exclude private, unpublished, excluded and source-deleted records. External calendar snapshots, provider identities, sync history and website overrides are separate from public content. Store one identity per connected calendar and provider occurrence, with the original occurrence key retained on reschedule. A future backend can enforce that key as unique and use it for idempotent updates without replacing website-managed fields. Manual and automatic publication policies belong in the administration layer, independently of automatic sync. Individual ICS files are event snapshots. A future subscription feed should use the repository’s public calendar projection.
+
+The homepage and About page are ready for local review. Some photo slots and event previews are marked as placeholders. The About page lists the executive team and includes the club’s contact email. Membership and the event-list link point to the club’s Rubric URL. Verify the public Rubric flow before launch.
+
+Planned additions include event details, a project gallery, volunteer opportunities, announcements, and contact information. Membership can continue through Rubric. Member resources and ClubRunner integration can be evaluated separately.
 
 ## Deployment
 

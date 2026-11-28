@@ -1,46 +1,76 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
-import { useRef, useState } from "react";
-import { navigation } from "../data/club";
+import { Instagram, Menu, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { instagramUrl, joinUs, navigation } from "../data/club";
 import { ClubLogo } from "./club-logo";
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-  const toggle = useRef<HTMLButtonElement>(null);
+  const drawer = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 63rem)");
+    const closeOnDesktop = () => { if (!mobile.matches) drawer.current?.close(); };
+    mobile.addEventListener("change", closeOnDesktop);
+    return () => mobile.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  const closeMenu = () => drawer.current?.close();
+  const currentPage = (href: string) => {
+    const path = href.split("#")[0];
+    return (pathname === path || (path !== "/" && pathname.startsWith(`${path}/`))) ? "page" : undefined;
+  };
 
   return (
-    <header
-      className="site-header"
-      onKeyDown={(event) => {
-        if (isOpen && event.key === "Escape") {
-          setIsOpen(false);
-          toggle.current?.focus();
-        }
-      }}
-    >
+    <header className="site-header">
       <div className="shell header-inner">
-        <a href="#home" className="logo-link" onClick={() => setIsOpen(false)}>
-          <ClubLogo />
-        </a>
+        <Link href="/#home" className="logo-link"><ClubLogo /></Link>
         <button
-          ref={toggle}
           type="button"
           className="menu-toggle"
-          aria-controls="primary-nav"
+          aria-controls="mobile-menu"
+          aria-haspopup="dialog"
           aria-expanded={isOpen}
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={() => {
+            if (!drawer.current) return;
+            drawer.current.showModal();
+            setIsOpen(true);
+          }}
         >
-          {isOpen ? <X aria-hidden /> : <Menu aria-hidden />}
-          <span className="sr-only">{isOpen ? "Close menu" : "Open menu"}</span>
+          <Menu aria-hidden />
+          <span className="sr-only">Open menu</span>
         </button>
-        <nav id="primary-nav" aria-label="Main navigation" className={isOpen ? "primary-nav is-open" : "primary-nav"}>
-          {navigation.map(({ label, href }) => (
-            <a key={href} href={href} onClick={() => setIsOpen(false)}>{label}</a>
-          ))}
-          <a href="#get-involved" className="button button-primary nav-join" onClick={() => setIsOpen(false)}>Join Us</a>
+        <nav id="primary-nav" aria-label="Main navigation" className="primary-nav">
+          {navigation.map(({ label, href }) => <Link key={href} href={href} aria-current={currentPage(href)}>{label}</Link>)}
+          <Link href={joinUs.href} className="button button-primary nav-join">{joinUs.label}</Link>
         </nav>
       </div>
+      <dialog id="mobile-menu" ref={drawer} className="mobile-menu" aria-label="Site menu" onClose={() => setIsOpen(false)}>
+        <div className="mobile-menu-inner">
+          <div className="mobile-menu-header">
+            <Link href="/#home" className="logo-link" onClick={closeMenu}><ClubLogo /></Link>
+            <button className="menu-toggle" type="button" onClick={closeMenu} autoFocus>
+              <X aria-hidden />
+              <span className="sr-only">Close menu</span>
+            </button>
+          </div>
+          <nav className="mobile-menu-links" aria-label="Mobile navigation">
+            {navigation.map(({ label, href }, index) => (
+              <Link key={href} href={href} aria-current={currentPage(href)} onClick={closeMenu} style={{ "--link-index": index } as CSSProperties}>{label}</Link>
+            ))}
+          </nav>
+          <div className="mobile-menu-footer">
+            <Link href={joinUs.href} className="button button-primary" onClick={closeMenu}>{joinUs.label}</Link>
+            <a className="menu-toggle" href={instagramUrl} aria-label="Rotaract SAIT on Instagram">
+              <Instagram size={21} aria-hidden />
+            </a>
+          </div>
+        </div>
+      </dialog>
     </header>
   );
 }

@@ -1,17 +1,36 @@
-import { CalendarDays, Instagram, Linkedin, Mail, MapPin, Sparkles } from "lucide-react";
-import { ClubLogo } from "../components/club-logo";
+import { CalendarDays, Instagram, MapPin, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { eventRequestTime, getPublicCalendarEvents } from "../lib/event-repository";
+import { eventTiming } from "../lib/event-time";
+import { eventCategories, eventPreviewPlaceholders } from "../data/events";
+import type { ClubPhoto } from "../data/club";
 import { HeroPhotoCarousel } from "../components/hero-photo-carousel";
 import { InstagramSection } from "../components/instagram-section";
 import { PhotoSlot } from "../components/photo-slot";
 import { RevealEffects } from "../components/reveal-effects";
-import { SiteHeader } from "../components/site-header";
-import { activities, clubLifePhotos, events, featuredImpactProject, instagramUrl, navigation, rubricUrl } from "../data/club";
+import { activities, clubLifePhotos, featuredImpactProject, instagramUrl, rubricUrl } from "../data/club";
+
+export const revalidate = 60;
 
 export default function HomePage() {
+  const upcoming = getPublicCalendarEvents(eventRequestTime()).slice(0, 3);
+  const events: { title: string; category?: string; dateTime: string; location?: string; image?: ClubPhoto; href?: string; sample?: boolean }[] =
+    upcoming.length ? upcoming.map((event) => {
+      const timing = eventTiming(event.schedule);
+      return {
+        title: event.title,
+        category: eventCategories.find(({ id }) => id === event.categoryId)?.name,
+        dateTime: `${timing.date} · ${timing.time}`,
+        location: event.location?.label,
+        image: event.cover,
+        href: `/events/${event.slug}`,
+      };
+    }) : eventPreviewPlaceholders.map((event) => ({
+      ...event, sample: true, dateTime: "Date and time to be announced",
+      location: event.category === "Volunteering" ? "Calgary" : "Venue to be announced",
+    }));
   return (
     <>
-      <a href="#main-content" className="skip-link">Skip to content</a>
-      <SiteHeader />
       <main id="main-content">
         <section className="hero shell" id="home" aria-labelledby="hero-title">
           <div className="hero-copy">
@@ -44,7 +63,7 @@ export default function HomePage() {
               <div className="principle"><Sparkles size={20} aria-hidden /> <strong>Service Above Self.</strong></div>
               <div id="our-team" className="team">
                 <h3>Our Team</h3>
-                <p>Students at SAIT lead the club and organize its activities. Executive team profiles are coming soon.</p>
+                <p>Students at SAIT lead the club and organize its activities. <Link className="text-link" href="/about#our-team">Meet our executive team.</Link></p>
               </div>
             </div>
           </div>
@@ -140,7 +159,7 @@ export default function HomePage() {
                   <p>Dates for upcoming activities are still to be announced. Here’s a preview of the kinds of events you can look for.</p>
                 )}
               </div>
-              <a className="button button-outline" href={rubricUrl}>View All Events</a>
+              <Link className="button button-outline" href="/events">View All Events</Link>
             </div>
             <div className="event-list">
               {events.map((event) => (
@@ -181,32 +200,6 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="shell">
-          <div className="footer-grid">
-            <div className="footer-brand">
-              <a href="#home" className="logo-link"><ClubLogo /></a>
-              <p>Southern Alberta Institute of Technology<br /> Calgary, Alberta</p>
-            </div>
-            <div>
-              <h2>Explore</h2>
-              <nav aria-label="Footer navigation" className="footer-nav">
-                {navigation.map(({ label, href }) => <a href={href} key={href}>{label}</a>)}
-              </nav>
-            </div>
-            <div className="footer-social">
-              <h2>Connect</h2>
-              <a href={instagramUrl}><Instagram size={17} aria-hidden /> Instagram</a>
-              <p><Linkedin size={17} aria-hidden /> LinkedIn coming soon</p>
-              <p><Mail size={17} aria-hidden /> Club email coming soon</p>
-            </div>
-          </div>
-          <div className="footer-bottom">
-            <p>© {new Date().getFullYear()} Rotaract Club of SAIT</p>
-            <a href="#home">Back to top</a>
-          </div>
-        </div>
-      </footer>
       <RevealEffects />
     </>
   );

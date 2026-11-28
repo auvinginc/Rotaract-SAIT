@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { SiteFooter } from "../components/site-footer";
+import { SiteHeader } from "../components/site-header";
 import "@fontsource-variable/manrope/wght.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.css";
@@ -19,7 +21,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-CA">
-      <body>{children}</body>
+      <body>
+        <a href="#main-content" className="skip-link">Skip to content</a>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }

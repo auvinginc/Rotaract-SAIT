@@ -1,0 +1,159 @@
+@property --rotaract-hero-orbit {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.stage { min-width: 0; }
+
+.track {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  border-radius: var(--media-radius);
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.slide { flex: 0 0 100%; min-width: 0; aspect-ratio: 1.55; scroll-snap-align: start; }
+.featureButton { display: none; }
+.photo { height: 100%; }
+.slide:first-child .photo {
+  --photo-bg: #48162f;
+  --photo-ink: #ffe7f0;
+  --photo-line: #a45d7e;
+}
+.slide:nth-child(3) .photo {
+  --photo-bg: #e7ddd2;
+  --photo-ink: #59443a;
+  --photo-line: #a18a79;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin: .15rem auto -.45rem;
+}
+
+.pagination button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.pagination span {
+  width: .48rem;
+  height: .48rem;
+  border-radius: 100px;
+  background: #9d8991;
+}
+
+.pagination button[aria-current="true"] span {
+  width: 1rem;
+  background: var(--color-cranberry);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { scroll-behavior: auto; }
+}
+
+@media (min-width: 56rem) {
+  .stage {
+    --rotation-duration: 8.4s;
+    overflow: clip;
+    border-radius: var(--media-radius);
+    background: radial-gradient(ellipse at 50% 58%, #f0dee5, transparent 71%);
+    perspective: 1200px;
+  }
+
+  .track {
+    --rotaract-hero-orbit: 0deg;
+    position: relative;
+    display: block;
+    height: clamp(21rem, 43vw, 34rem);
+    overflow: visible;
+    border-radius: 0;
+    transform-style: preserve-3d;
+    pointer-events: none;
+    scroll-snap-type: none;
+  }
+
+  .slide {
+    position: absolute;
+    top: 58%;
+    left: 50%;
+    width: 54%;
+    aspect-ratio: 1.75;
+    border-radius: var(--media-radius);
+    box-shadow: 0 .85rem 2rem #2d192228;
+    backface-visibility: hidden;
+    transform: translate3d(-50%, -50%, 12px);
+  }
+
+  .slide:where(:nth-child(2)) {
+    --phase: 120deg;
+    transform: translate3d(-4%, -77%, -129px) skewY(-3deg) scale(.73);
+  }
+
+  .slide:where(:nth-child(3)) {
+    --phase: 240deg;
+    transform: translate3d(-96%, -77%, -129px) skewY(3deg) scale(.73);
+  }
+
+  .pagination { display: none; }
+}
+
+@supports (width: calc(1px * sin(0deg))) {
+  @media (min-width: 56rem) {
+    .slide {
+      --angle: calc(var(--rotaract-hero-orbit) + var(--phase, 0deg));
+      --side: sin(var(--angle));
+      --distance: calc(1 - cos(var(--angle)));
+      transform:
+        translate3d(
+          calc(-50% + 53% * var(--side)),
+          calc(-50% - 24% * var(--distance)),
+          calc(12px - 94px * var(--distance))
+        )
+        skewY(calc(-3deg * var(--side)))
+        scale(max(.73, calc(1 - .24 * var(--distance))));
+    }
+
+    .track[data-rotation="finished"] .featureButton {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      border-radius: inherit;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .featureButton:focus-visible { outline-offset: -5px; }
+  }
+
+  @media (min-width: 56rem) and (prefers-reduced-motion: no-preference) {
+    .track[data-rotation="started"] {
+      animation: orbit var(--rotation-duration) cubic-bezier(.52, 0, .36, 1) both;
+    }
+
+    .track[data-paused] { animation-play-state: paused; }
+    .track[data-rotation="finished"] {
+      transition: --rotaract-hero-orbit 1.35s cubic-bezier(.52, 0, .36, 1);
+    }
+  }
+}
+
+@keyframes orbit {
+  0%, 16% { --rotaract-hero-orbit: 0deg; }
+  33%, 49% { --rotaract-hero-orbit: -120deg; }
+  66%, 82% { --rotaract-hero-orbit: -240deg; }
+  100% { --rotaract-hero-orbit: -360deg; }
+}
