@@ -1,4 +1,3 @@
-import { rubricUrl } from "./club";
 import { clubTimeZone, dayKey, shiftDay, shiftMonth } from "../lib/event-time";
 import type { EventRecord, EventSchedule } from "./event-types";
 
@@ -66,7 +65,7 @@ export function developmentEvents(now: number): EventRecord[] {
     }),
     volunteer(2, shiftDay(firstDay, 7)),
     fixture("sample-service-planning", "Service planning workshop", "workshops", timed(shiftDay(nextMonth, 2)), {
-      registration: { status: "open", url: rubricUrl, deadline: evening(shiftDay(nextMonth, 1), 17) },
+      registration: { status: "open", deadline: evening(shiftDay(nextMonth, 1), 17) },
     }),
     fixture("sample-cancelled-social", "Interclub social", "fellowship", timed(shiftDay(today, 5)), { lifecycle: "cancelled" }),
     fixture("sample-past-workshop", "Project planning workshop", "workshops", timed(shiftDay(today, -5)), { registration: { status: "not-yet-open" } }),

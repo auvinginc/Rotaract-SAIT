@@ -8,7 +8,7 @@ import { HeroPhotoCarousel } from "../components/hero-photo-carousel";
 import { InstagramSection } from "../components/instagram-section";
 import { PhotoSlot } from "../components/photo-slot";
 import { RevealEffects } from "../components/reveal-effects";
-import { activities, clubLifePhotos, featuredImpactProject, instagramUrl, rubricUrl } from "../data/club";
+import { activities, clubLifePhotos, featuredImpactProject, homepageClubIntroduction, instagramUrl, joinUs } from "../data/club";
 
 export const revalidate = 60;
 
@@ -42,7 +42,7 @@ export default function HomePage() {
             <p className="hero-lead">More than a club. A community making an impact.</p>
             <p className="hero-description">Connect with people, develop leadership skills, and make a meaningful difference through service and community involvement at SAIT.</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#get-involved">Get Involved</a>
+              <a className="button button-primary" href={joinUs.href}>Get Involved</a>
               <a className="button button-outline" href="#about">Explore Our Club</a>
             </div>
           </div>
@@ -59,7 +59,7 @@ export default function HomePage() {
               <h2 id="about-title">A community built around <em>making a difference.</em></h2>
             </div>
             <div className="about-copy">
-              <p>At Rotaract SAIT, we bring students together through community service, leadership opportunities, and fellowship. We give back to Calgary, build lasting connections, and learn by working together.</p>
+              <p>{homepageClubIntroduction}</p>
               <div className="principle"><Sparkles size={20} aria-hidden /> <strong>Service Above Self.</strong></div>
               <div id="our-team" className="team">
                 <h3>Our Team</h3>
@@ -129,7 +129,7 @@ export default function HomePage() {
             </div>
             <div className="preview-summary">
               <p>Meet students from across campus, build friendships at club socials, and practise leadership by working together on projects.</p>
-              <a className="button button-outline life-link" href={instagramUrl}>
+              <a className="button button-outline life-link" href={instagramUrl} target="_blank" rel="noopener noreferrer">
                 <Instagram size={17} aria-hidden /> Discover Club Life <span className="sr-only">on Instagram</span>
               </a>
             </div>
@@ -194,7 +194,7 @@ export default function HomePage() {
             </div>
             <div className="join-copy">
               <p>Whether you want to give back, meet new people, or build your leadership skills, there’s a place for you at Rotaract SAIT.</p>
-              <a className="button button-light" href={rubricUrl}>Join Us <span className="sr-only">on SAITSA Rubric</span></a>
+              <a className="button button-light" href={joinUs.href}>Get Involved</a>
             </div>
           </div>
         </section>

@@ -92,20 +92,42 @@
   .media:hover .overlay { opacity: 1; }
 }
 
-.playbackToggle {
-  display: block;
-  min-height: 2.75rem;
-  margin: .25rem 0 0 auto;
-  padding-inline: .35rem;
-  color: var(--muted);
-  font-size: .875rem;
-  text-decoration: underline;
-  text-underline-offset: .2em;
+.preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border-radius: inherit;
   cursor: pointer;
 }
 
-@media (prefers-reduced-motion: reduce), (prefers-reduced-data: reduce) {
-  .playbackToggle { display: none; }
+.preview:focus-visible { outline-offset: -4px; }
+
+.reelLink {
+  position: absolute;
+  right: .65rem;
+  bottom: .65rem;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: rgb(0 0 0 / .56);
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reelMedia:focus-within .reelLink {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reelMedia:hover .reelLink { opacity: 1; pointer-events: auto; }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .preview[data-interacted] + .reelLink { opacity: 1; pointer-events: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -137,7 +159,7 @@
   .gallery::-webkit-scrollbar { display: none; }
   .galleryActions { display: flex; align-items: center; gap: .8rem; }
   .galleryArrows { display: flex; gap: .4rem; }
-  .galleryArrows:only-child { margin-inline: auto; }
+  .galleryActions:not([data-has-preview]) .galleryArrows { margin-inline: auto; }
   .galleryArrows button {
     display: grid;
     width: 2.75rem;

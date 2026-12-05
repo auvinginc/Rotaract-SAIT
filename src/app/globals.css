@@ -346,6 +346,8 @@ main h3 { font-size: clamp(1.15rem, 2vw, 1.55rem); letter-spacing: -.04em; line-
 .footer-social a, .footer-social p { display: flex; align-items: center; gap: .5rem; margin-bottom: .45rem; }
 .footer-social svg { flex-shrink: 0; }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: .55rem 1.25rem; justify-content: space-between; border-top: 1px solid var(--line); padding-block: 1rem; font-size: .875rem; }
+.footer-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.2rem; }
+.footer-meta a { text-decoration: underline; text-underline-offset: .2em; }
 
 @keyframes entrance {
   from { opacity: .76; transform: translateY(.8rem); }
@@ -424,6 +426,7 @@ main h3 { font-size: clamp(1.15rem, 2vw, 1.55rem); letter-spacing: -.04em; line-
   }
   .mobile-menu-links a:hover, .mobile-menu-links a[aria-current="page"] { color: var(--color-cranberry); }
   .mobile-menu-footer { margin-top: auto; }
+  .mobile-menu-socials { display: flex; align-items: center; gap: .35rem; }
   .mobile-menu[open] .mobile-menu-links a {
     animation: mobile-link-in .42s var(--ease-out) both;
     animation-delay: calc(65ms + 32ms * var(--link-index));

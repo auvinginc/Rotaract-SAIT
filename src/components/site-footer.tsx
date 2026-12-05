@@ -1,6 +1,7 @@
 import { Instagram, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
-import { clubEmail, instagramUrl, joinUs, navigation } from "../data/club";
+import { clubEmail, contactHref, instagramUrl, joinUs, linkedinUrl, navigation } from "../data/club";
+import { visibleClubResources } from "../data/club-resources";
 import { ClubLogo } from "./club-logo";
 
 export function SiteFooter() {
@@ -16,18 +17,23 @@ export function SiteFooter() {
             <h2>Explore</h2>
             <nav aria-label="Footer navigation" className="footer-nav">
               {navigation.map(({ label, href }) => <Link href={href} key={href}>{label}</Link>)}
-              <Link href={joinUs.href}>{joinUs.label}</Link>
+              {visibleClubResources().length > 0 && <Link href="/get-involved#resources">Resources</Link>}
+              <a href={joinUs.href}>{joinUs.label}</a>
+              <Link href={contactHref}>Contact</Link>
             </nav>
           </div>
           <div className="footer-social">
             <h2>Connect</h2>
-            <a href={instagramUrl}><Instagram size={17} aria-hidden /> Instagram</a>
-            <p><Linkedin size={17} aria-hidden /> LinkedIn coming soon</p>
+            <a href={instagramUrl} target="_blank" rel="noopener noreferrer"><Instagram size={17} aria-hidden /> Instagram</a>
+            <a href={linkedinUrl} target="_blank" rel="noopener noreferrer"><Linkedin size={17} aria-hidden /> LinkedIn</a>
             <a href={`mailto:${clubEmail}`}><Mail size={17} aria-hidden /> {clubEmail}</a>
           </div>
         </div>
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Rotaract Club of SAIT</p>
+          <div className="footer-meta">
+            <p>© {new Date().getFullYear()} Rotaract Club of SAIT</p>
+            <p>Designed and developed by <a href="https://www.auving.com/" target="_blank" rel="noopener noreferrer">Auving</a></p>
+          </div>
           <a href="#main-content">Back to top</a>
         </div>
       </div>

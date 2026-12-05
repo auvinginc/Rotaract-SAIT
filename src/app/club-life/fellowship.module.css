@@ -1,0 +1,302 @@
+.section {
+  color: var(--color-ink);
+  background: var(--color-paper);
+  padding-block: clamp(2.75rem, 5.4vw, 5.25rem);
+}
+
+.section:focus { outline: none; }
+
+.yearbook::before {
+  position: absolute;
+  inset: -1px 0 auto;
+  border-bottom: 1px solid var(--line);
+  content: "";
+  transform-origin: left;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .83fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3.3vw, 3.4rem);
+  margin-top: clamp(1.25rem, 2.9vw, 2.7rem);
+}
+
+.section .title {
+  font-size: clamp(2.85rem, 5.05vw, 5rem);
+  line-height: .98;
+  text-wrap: initial;
+}
+
+.title > * { display: block; }
+.title em { margin-inline-start: clamp(.75rem, 1.4vw, 1.45rem); }
+
+.copy {
+  position: relative;
+  max-width: 41ch;
+  padding-inline-start: clamp(1.25rem, 3.1vw, 3.2rem);
+  border-inline-start: 1px solid transparent;
+  color: var(--muted);
+  font-size: clamp(.92rem, 1.18vw, 1.05rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.copy::before {
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  border-inline-start: 1px solid color-mix(in srgb, var(--color-cranberry) 60%, transparent);
+  content: "";
+  transform-origin: top;
+}
+
+.copy p:first-child { color: var(--color-ink); font-weight: 780; }
+.copy p + p { margin-top: .58rem; }
+
+.photos {
+  display: grid;
+  grid-template-columns: minmax(0, 60.5fr) minmax(0, 39.5fr);
+  grid-template-rows: auto auto;
+  width: min(96%, 67rem);
+  margin: clamp(1.7rem, 4vw, 3.4rem) auto 0;
+}
+
+.plate { position: relative; min-width: 0; }
+
+.plate .photo {
+  width: 100%;
+  aspect-ratio: var(--plate-ratio);
+  border: clamp(2px, .31vw, 4px) solid #fffdfa;
+  box-shadow: 0 .55rem 1.25rem #39262419;
+  transform: rotate(var(--plate-angle));
+}
+
+.plate .photo :global(.photo-art) {
+  width: clamp(2.25rem, 5vw, 3.4rem);
+  transform: none;
+}
+
+.plate .photo :global(.photo-art) svg { width: 56%; height: auto; }
+
+.plate .photo :global(.photo-label) {
+  inset: auto auto clamp(.3rem, 1vw, .8rem) clamp(.3rem, 1vw, .8rem);
+  max-width: calc(100% - .6rem);
+  padding: .3rem .46rem;
+}
+
+.plate .photo :global(.photo-label) > span:first-child { display: none; }
+.plate .photo :global(.photo-status) { font-size: clamp(.68rem, 1.15vw, .8125rem); }
+
+.plate figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  margin-top: clamp(.55rem, 1.2vw, 1rem);
+  color: var(--muted);
+  font-size: .76rem;
+  line-height: 1.4;
+}
+
+.plate figcaption span {
+  color: var(--color-cranberry);
+  font-size: .7rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.gathering {
+  --plate-ratio: 3 / 2;
+  --plate-angle: -1.65deg;
+  --place-x: -14px;
+  --place-y: 18px;
+  --place-turn: -1.5deg;
+  grid-area: 1 / 1 / 3 / 2;
+  align-self: end;
+}
+
+.barbecue {
+  --plate-ratio: 4 / 5;
+  --plate-angle: 3.5deg;
+  --place-x: 12px;
+  --place-y: -14px;
+  --place-turn: 2deg;
+  --place-delay: 75ms;
+  z-index: 2;
+  grid-area: 1 / 2 / 2 / 3;
+  width: 57.5%;
+  margin-inline-start: 14%;
+}
+
+.barbecue .photo {
+  --photo-bg: #48162f;
+  --photo-ink: #ffe7f0;
+  --photo-line: #a45d7e;
+}
+
+.barbecue .photo::before { bottom: -19%; }
+.barbecue .photo::after { top: -22%; }
+
+.barbecue figcaption {
+  position: absolute;
+  inset: 58% auto auto calc(100% + clamp(.55rem, 1.1vw, 1.05rem));
+  width: min(39%, 4.6rem);
+  flex-direction: column;
+  gap: .14rem;
+  margin: 0;
+}
+
+.dinner {
+  --plate-ratio: 16 / 9;
+  --plate-angle: -2.25deg;
+  --place-x: 15px;
+  --place-y: 11px;
+  --place-turn: -1.75deg;
+  --place-delay: 125ms;
+  z-index: 1;
+  grid-area: 2 / 2 / 3 / 3;
+  width: 92%;
+  margin: clamp(-1.45rem, -2vw, -.7rem) 0 0 clamp(-1.5rem, -2vw, -.65rem);
+}
+
+.yearbook {
+  position: relative;
+  margin-top: clamp(1.45rem, 3.4vw, 3rem);
+  padding-top: .85rem;
+  border-top: 1px solid transparent;
+  color: var(--color-cranberry);
+  font-size: .9rem;
+  font-weight: 800;
+}
+
+.yearbook > a {
+  display: inline-flex;
+  align-items: center;
+  gap: .52rem;
+}
+
+@media (max-width: 46rem) {
+  .label:global(.eyebrow) { font-size: .72rem; }
+
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+
+  .section .title { font-size: clamp(2.5rem, 9vw, 4.1rem); }
+
+  .copy {
+    max-width: 39ch;
+    padding-inline-start: .85rem;
+  }
+
+  .photos {
+    grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr);
+    grid-template-rows: auto auto;
+    gap: .95rem .8rem;
+    width: 97.5%;
+  }
+
+  .gathering {
+    grid-area: 1 / 1 / 2 / -1;
+    --plate-angle: -1deg;
+  }
+
+  .barbecue {
+    grid-area: 2 / 1 / 3 / 2;
+    width: min(93%, 12.8rem);
+    justify-self: end;
+    margin: 0;
+    --plate-angle: 2deg;
+  }
+
+  .barbecue figcaption {
+    position: static;
+    width: auto;
+    flex-direction: row;
+    gap: .45rem;
+    margin-top: .55rem;
+  }
+
+  .dinner {
+    grid-area: 2 / 2 / 3 / 3;
+    align-self: center;
+    width: 100%;
+    margin: 0;
+    --plate-angle: -1.5deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .label[data-fellowship-state="pending"],
+  [data-fellowship-state="pending"] :is(.photo, figcaption, p, span, em),
+  .yearbook[data-fellowship-state="pending"] > a:not(:focus) {
+    opacity: 0;
+  }
+
+  .yearbook[data-fellowship-state="pending"]::before { transform: scaleX(0); }
+  .copy[data-fellowship-state="pending"]::before { transform: scaleY(0); }
+
+  .yearbook[data-fellowship-state="entered"]::before {
+    animation: draw-rule .6s var(--ease-out) both;
+  }
+
+  .label[data-fellowship-state="entered"],
+  .yearbook[data-fellowship-state="entered"] > a:not(:focus) {
+    animation: settle-caption .46s var(--ease-out) 60ms both;
+  }
+
+  .title[data-fellowship-state="entered"] > * {
+    animation: reveal-type .72s var(--ease-out) 40ms both;
+  }
+
+  .title[data-fellowship-state="entered"] > em { animation-delay: 105ms; }
+
+  .copy[data-fellowship-state="entered"]::before {
+    animation: draw-divider .58s var(--ease-out) 80ms both;
+  }
+
+  .copy[data-fellowship-state="entered"] > p {
+    animation: settle-copy .6s var(--ease-out) 140ms both;
+  }
+
+  .copy[data-fellowship-state="entered"] > p + p { animation-delay: 185ms; }
+
+  .plate[data-fellowship-state="entered"] .photo {
+    animation: place-photo .72s var(--ease-out) var(--place-delay, 0ms) both;
+  }
+
+  .plate[data-fellowship-state="entered"] figcaption {
+    animation: settle-caption .42s var(--ease-out) calc(var(--place-delay, 0ms) + 330ms) both;
+  }
+}
+
+@keyframes draw-rule { from { transform: scaleX(0); } }
+@keyframes draw-divider { from { transform: scaleY(0); } }
+
+@keyframes reveal-type {
+  from { clip-path: inset(100% -.15em -.19em); transform: translateY(.17em); }
+  to { clip-path: inset(-.15em -.15em -.19em); transform: translateY(0); }
+}
+
+@keyframes settle-copy {
+  from { opacity: 0; transform: translateX(-.45rem); }
+}
+
+@keyframes place-photo {
+  from {
+    opacity: 0;
+    transform: translate(var(--place-x), var(--place-y)) rotate(calc(var(--plate-angle) + var(--place-turn)));
+  }
+}
+
+@keyframes settle-caption {
+  from { opacity: 0; transform: translateY(.25rem); }
+}
+
+@media (max-width: 25rem) {
+  .photos .barbecue :global(.photo-art),
+  .photos .dinner :global(.photo-art) { width: 1.65rem; }
+
+  .photos .barbecue :global(.photo-art) { margin-bottom: .85rem; }
+  .photos .dinner :global(.photo-art) { margin-bottom: 1.55rem; }
+}

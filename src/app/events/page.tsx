@@ -2,6 +2,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Globe, GraduationCap, HandHeart, U
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PhotoSlot } from "../../components/photo-slot";
+import { joinUs } from "../../data/club";
 import { eventRequestTime, getPublicEvents } from "../../lib/event-repository";
 import { clubTimeZone, dayKey, eligibilityLabels, eventAvailability, eventTiming, formatDay } from "../../lib/event-time";
 import { EventDiscovery } from "./event-discovery";
@@ -125,7 +126,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
           <h2 id="events-join">There’s a place <em>for you here.</em></h2>
           <div>
             <p>Discover new experiences, build meaningful connections and find your own way to make a difference.</p>
-            <Link href="/#get-involved" className="button button-light">Get involved <ArrowRight size={17} aria-hidden /></Link>
+            <a href={joinUs.href} className="button button-light">Get involved <ArrowRight size={17} aria-hidden /></a>
           </div>
         </div>
       </section>

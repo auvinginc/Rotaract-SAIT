@@ -2,8 +2,8 @@ import { ArrowDown, ArrowUpRight, Mail, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PhotoSlot } from "../../components/photo-slot";
-import { aboutPhotos, executiveTeam, type Executive } from "../../data/about";
-import { clubEmail } from "../../data/club";
+import { aboutPhotos, executiveTeam, rotaryNetwork, type Executive } from "../../data/about";
+import { contactHref, joinUs } from "../../data/club";
 import styles from "./about.module.css";
 import { PurposeLettering } from "./purpose-lettering";
 import { StoryInk } from "./story-ink";
@@ -13,23 +13,6 @@ export const metadata: Metadata = {
   title: "About | Rotaract Club of SAIT",
   description: "Get to know Rotaract SAIT, a student-led service club in Calgary. Explore our charter story, Rotary connections and 2026–2027 executive team.",
 };
-
-const rotaryNetwork = [
-  {
-    region: "Closer to home",
-    connections: [
-      { name: "Rotary Club of Calgary North", description: "Our sponsoring Rotary club in Calgary." },
-      { name: "Rotary District 5360", description: "The Rotary district Rotaract Club of SAIT belongs to." },
-    ],
-  },
-  {
-    region: "Around the world",
-    connections: [
-      { name: "Global Rotaract community", description: "Rotaract clubs around the world bring people together to serve and grow as leaders." },
-      { name: "Rotary International", description: "The worldwide service network that Rotaract is part of." },
-    ],
-  },
-];
 
 function ChapterLabel({ number, underline = false }: { number: string; underline?: boolean }) {
   return (
@@ -65,7 +48,7 @@ function ExecutiveProfile({ person }: { person: Executive }) {
             <div className={styles.profileDetails}>
               {biography && <p>{biography}</p>}
               {program && <p><strong>Program of study</strong><br />{program}</p>}
-              {linkedin && <a className="text-link" href={linkedin}>{name} on LinkedIn</a>}
+              {linkedin && <a className="text-link" href={linkedin} target="_blank" rel="noopener noreferrer">{name} on LinkedIn</a>}
             </div>
           </details>
         )}
@@ -202,8 +185,8 @@ export default function AboutPage() {
             <h2 id="about-join-title">We’re just getting <em>started.</em></h2>
             <p>The club’s story is still being written. If you’re looking to volunteer, try something new or meet more people at SAIT, you can be part of what comes next.</p>
             <div className={styles.closingActions}>
-              <Link className="button button-light" href="/#get-involved">Get Involved <ArrowUpRight size={17} aria-hidden /></Link>
-              <a className={styles.contact} href={`mailto:${clubEmail}`}><Mail size={18} aria-hidden /> Contact Us</a>
+              <a className="button button-light" href={joinUs.href}>Get Involved <ArrowUpRight size={17} aria-hidden /></a>
+              <Link className={styles.contact} href={contactHref}><Mail size={18} aria-hidden /> Contact Us</Link>
             </div>
           </div>
           <StoryInk variant="closingInk" />

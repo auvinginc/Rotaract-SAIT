@@ -31,3 +31,20 @@ export const executiveTeam: { term: string; members: Executive[] } = {
     { name: "Abe Armagan", position: "Past President" },
   ],
 };
+
+export const rotaryNetwork = [
+  {
+    region: "Closer to home",
+    connections: [
+      { name: "Rotary Club of Calgary North", description: "The Calgary Rotary club that sponsors Rotaract SAIT." },
+      { name: "Rotary District 5360", description: "Our district covers southern Alberta and southwestern Saskatchewan. It belongs to Rotary International’s Zone 28." },
+    ],
+  },
+  {
+    region: "Around the world",
+    connections: [
+      { name: "Global Rotaract community", description: "Rotaract clubs around the world bring people together to serve and grow as leaders." },
+      { name: "Rotary International", description: "Rotaract SAIT is affiliated with Rotary International, the worldwide network that connects Rotary and Rotaract clubs." },
+    ],
+  },
+];

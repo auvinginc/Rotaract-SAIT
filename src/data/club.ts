@@ -1,8 +1,27 @@
 import { HandHeart, Sprout, Users } from "lucide-react";
 
-export const rubricUrl = "https://campus.hellorubric.com/?s=14086";
 export const clubEmail = "info@rotaractsait.ca";
 export const instagramUrl = "https://www.instagram.com/rotaractsait/";
+export const linkedinUrl = "https://ca.linkedin.com/company/rotaract-club-of-sait";
+export const membershipApplicationUrl = "https://forms.gle/MQxC8NKsT6zyqoGs8";
+
+type ExecutiveRecruitment = {
+  status: "open" | "closed";
+  heading: string;
+  description: string;
+  image?: ClubPhoto;
+  deadline?: string;
+  positions: { id: string; title: string; type: "executive" | "coordinator"; description?: string }[];
+  applicationUrl: string;
+};
+
+export const executiveRecruitment: ExecutiveRecruitment = {
+  status: "open",
+  heading: "Help shape what's next.",
+  description: "Bring your ideas, take initiative and help shape the future of our club.",
+  positions: [],
+  applicationUrl: "https://forms.cloud.microsoft/pages/responsepage.aspx?id=gyEv9Wef0kq2Vm91T-GWy3t9dUvPq_5ClbKhrCDZ2qlURjAyNFlNWE5YRk5YT1JRVVhVWkZRMTE1US4u&route=shorturl",
+};
 
 export const navigation = [
   { label: "Home", href: "/#home" },
@@ -11,14 +30,21 @@ export const navigation = [
   { label: "Club Life", href: "/club-life" },
   { label: "Events", href: "/events" },
 ];
-export const joinUs = { label: "Join Us", href: "/#get-involved" };
+export const joinUs = { label: "Join Us", href: "/get-involved" };
+export const contactAnchor = "contact";
+export const contactHref = `${joinUs.href}#${contactAnchor}`;
 
 export type ClubPhoto = { name: string; alt: string };
 
-export const heroPhotos: { label: string; image?: ClubPhoto }[] = [
-  { label: "Community volunteering" },
-  { label: "Fellowship and club socials" },
-  { label: "Campus activities and events" },
+export type HeroPhoto = { label: string } & (
+  | { type: "still"; image?: ClubPhoto }
+  | { type: "motion"; image: ClubPhoto; video: string }
+);
+
+export const heroPhotos: HeroPhoto[] = [
+  { type: "still", label: "Community volunteering" },
+  { type: "still", label: "Fellowship and club socials" },
+  { type: "still", label: "Campus activities and events" },
 ];
 
 type Activity = {
@@ -37,16 +63,18 @@ type ImpactProject = {
   image?: ClubPhoto;
 };
 
+export const homepageClubIntroduction = "Rotaract SAIT is a student-led club. We bring students together to serve our community, build practical leadership skills and make connections on campus and through Rotary.";
+
 export const activities: Activity[] = [
   {
     title: "Community Service",
-    description: "Give your time through volunteer shifts and service projects that support local organizations.",
+    description: "Give your time through volunteering, fundraising and service projects that support our community.",
     photoLabel: "Volunteering",
     icon: HandHeart,
   },
   {
     title: "Leadership & Development",
-    description: "Take initiative, build practical skills, and work with other students to bring projects to life.",
+    description: "Learn by doing. Practise teamwork and communication as you help plan and deliver club projects.",
     photoLabel: "Student leadership",
     icon: Sprout,
   },

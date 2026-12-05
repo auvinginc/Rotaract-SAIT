@@ -55,7 +55,7 @@ export function EventDetail({ event, now, expanded = false }: { event: PublicEve
             {event.cost && <div><dt>Cost</dt><dd>{event.cost}</dd></div>}
             {event.organizer && <div><dt>Organizer</dt><dd>{event.organizer.email ? <a className="text-link" href={`mailto:${event.organizer.email}`}>{event.organizer.name}</a> : event.organizer.name}</dd></div>}
           </dl>
-          {registrationUrl && <a className="button button-primary" href={registrationUrl}>{event.sample ? "Visit the club on Rubric" : "Register for this event"} <ArrowUpRight size={16} aria-hidden /></a>}
+          {registrationUrl && <a className="button button-primary" href={registrationUrl}>Register for this event <ArrowUpRight size={16} aria-hidden /></a>}
           <div className={styles.detailActions}>
             {calendar && (
               <details className={styles.calendarLinks}>

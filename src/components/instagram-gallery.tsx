@@ -19,8 +19,9 @@ type DataConnection = EventTarget & { saveData?: boolean };
 export function InstagramGallery({ posts, fallback }: { posts: InstagramPost[]; fallback: ReactNode }) {
   const gallery = useRef<HTMLUListElement>(null);
   const galleryId = useId();
-  const [activeUrl, setActiveUrl] = useState<string>();
-  const [previewsPaused, setPreviewsPaused] = useState(false);
+  const pausedByUser = useRef(new WeakSet<HTMLVideoElement>());
+  const manualPlayer = useRef<HTMLVideoElement>(null);
+  const [playingUrl, setPlayingUrl] = useState<string>();
   const [failedImages, setFailedImages] = useState<string[]>([]);
   const [failedVideos, setFailedVideos] = useState<string[]>([]);
   const visiblePosts = posts.filter((post): post is InstagramPost & { thumbnail: string } =>
@@ -29,8 +30,8 @@ export function InstagramGallery({ posts, fallback }: { posts: InstagramPost[]; 
 
   useEffect(() => {
     const list = gallery.current;
-    const cards = list?.querySelectorAll<HTMLAnchorElement>("a[data-reel]");
-    if (!list || !cards?.length || !("IntersectionObserver" in window)) return;
+    const players = Array.from(list?.querySelectorAll("video") ?? []);
+    if (!list || !players.length || !("IntersectionObserver" in window)) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const reducedData = window.matchMedia("(prefers-reduced-data: reduce)");
@@ -38,21 +39,30 @@ export function InstagramGallery({ posts, fallback }: { posts: InstagramPost[]; 
     const intersections = new Map<Element, number>();
 
     function updatePlayback() {
-      let next: string | undefined;
-      if (!previewsPaused && !document.hidden && !motion.matches && !reducedData.matches && !connection?.saveData) {
+      let next: HTMLVideoElement | undefined;
+      const manual = manualPlayer.current;
+      const manualSurface = manual?.parentElement;
+      if (manual && (!manualSurface || !manual.isConnected || intersections.get(manualSurface) === 0)) {
+        manualPlayer.current = null;
+      }
+      if (!document.hidden && manualPlayer.current && players.includes(manualPlayer.current)) {
+        next = manualPlayer.current;
+      } else if (!document.hidden && !motion.matches && !reducedData.matches && !connection?.saveData) {
         let highestRatio = .6;
-        for (const card of cards ?? []) {
-          const ratio = intersections.get(card) ?? 0;
-          if (ratio > highestRatio) {
+        for (const player of players) {
+          const surface = player.parentElement;
+          const ratio = surface ? intersections.get(surface) ?? 0 : 0;
+          if (ratio > highestRatio && !pausedByUser.current.has(player)) {
             highestRatio = ratio;
-            next = card.dataset.reel;
+            next = player;
           }
         }
       }
 
-      const player = list?.querySelector("video");
-      if (player && player.closest("a")?.dataset.reel !== next) player.pause();
-      setActiveUrl(next);
+      for (const player of players) {
+        if (player !== next) player.pause();
+      }
+      if (next?.paused) void next.play().catch(() => {});
     }
 
     const observer = new IntersectionObserver((entries) => {
@@ -60,7 +70,10 @@ export function InstagramGallery({ posts, fallback }: { posts: InstagramPost[]; 
       updatePlayback();
     }, { threshold: [0, .6, .65, .75, .85, 1] });
 
-    for (const card of cards) observer.observe(card);
+    for (const player of players) {
+      const surface = player.parentElement;
+      if (surface) observer.observe(surface);
+    }
     document.addEventListener("visibilitychange", updatePlayback);
     motion.addEventListener("change", updatePlayback);
     reducedData.addEventListener("change", updatePlayback);
@@ -68,12 +81,41 @@ export function InstagramGallery({ posts, fallback }: { posts: InstagramPost[]; 
 
     return () => {
       observer.disconnect();
+      for (const player of players) player.pause();
       document.removeEventListener("visibilitychange", updatePlayback);
       motion.removeEventListener("change", updatePlayback);
       reducedData.removeEventListener("change", updatePlayback);
       connection?.removeEventListener("change", updatePlayback);
     };
-  }, [posts, failedImages, failedVideos, previewsPaused]);
+  }, [posts, failedImages, failedVideos]);
+
+  function reflectPlayback() {
+    const player = Array.from(gallery.current?.querySelectorAll("video") ?? [])
+      .find((video) => !video.paused && !video.ended && !video.error);
+    setPlayingUrl(player?.parentElement?.dataset.previewUrl);
+  }
+
+  function togglePreview(surface: HTMLButtonElement) {
+    const player = surface.querySelector("video");
+    if (!player) return;
+    surface.dataset.interacted = "";
+
+    if (!player.paused) {
+      pausedByUser.current.add(player);
+      manualPlayer.current = null;
+      player.pause();
+      return;
+    }
+
+    pausedByUser.current.delete(player);
+    manualPlayer.current = player;
+    for (const other of gallery.current?.querySelectorAll("video") ?? []) {
+      if (other !== player) other.pause();
+    }
+    void player.play().catch(() => {
+      if (manualPlayer.current === player && player.paused) manualPlayer.current = null;
+    });
+  }
 
   if (!visiblePosts.length) return fallback;
 
@@ -101,48 +143,67 @@ export function InstagramGallery({ posts, fallback }: { posts: InstagramPost[]; 
           const thumbnail = post.thumbnail;
           const video = post.video && !failedVideos.includes(post.video) ? post.video : undefined;
           const description = post.alt || post.caption || `item ${index + 1}`;
+          const instagramLabel = `Open the Rotaract SAIT Instagram ${kindLabels[post.kind]}: ${description} (new tab)`;
+          const cover = (
+            <Image
+              src={thumbnail}
+              alt=""
+              sizes="(max-width: 40rem) 76vw, (max-width: 64rem) 44vw, (max-width: 84rem) 24vw, 295px"
+              fill
+              unoptimized={!thumbnail.startsWith("/")}
+              onError={() => setFailedImages((items) => [...items, thumbnail])}
+            />
+          );
 
           return (
             <li className={styles.card} key={post.url}>
-              <a
-                className={styles.media}
-                href={post.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Open the Rotaract SAIT Instagram ${kindLabels[post.kind]}: ${description} (new tab)`}
-                data-kind={post.kind}
-                data-reel={video ? post.url : undefined}
-              >
-                <Image
-                  src={thumbnail}
-                  alt=""
-                  sizes="(max-width: 40rem) 76vw, (max-width: 64rem) 44vw, (max-width: 84rem) 24vw, 295px"
-                  fill
-                  unoptimized={!thumbnail.startsWith("/")}
-                  onError={() => setFailedImages((items) => [...items, thumbnail])}
-                />
-                {video && !previewsPaused && activeUrl === post.url && (
-                  <video
-                    className={styles.video}
-                    src={video}
-                    aria-hidden="true"
-                    tabIndex={-1}
-                    playsInline
-                    muted
-                    autoPlay
-                    loop
-                    preload="none"
-                    onPlaying={(event) => { event.currentTarget.dataset.playing = ""; }}
-                    onError={() => setFailedVideos((items) => [...items, video])}
-                  />
-                )}
-                <span className={styles.overlay} aria-hidden="true"><Instagram size={30} strokeWidth={1.65} /></span>
-              </a>
+              {video ? (
+                <div className={`${styles.media} ${styles.reelMedia}`} data-kind={post.kind}>
+                  <button
+                    className={styles.preview}
+                    type="button"
+                    data-preview-url={post.url}
+                    aria-label={`${playingUrl === post.url ? "Pause" : "Play"} Reel preview: ${description}`}
+                    onClick={(event) => togglePreview(event.currentTarget)}
+                  >
+                    {cover}
+                    <video
+                      className={styles.video}
+                      src={video}
+                      aria-hidden="true"
+                      tabIndex={-1}
+                      playsInline
+                      muted
+                      loop
+                      preload="none"
+                      onPlay={reflectPlayback}
+                      onPlaying={(event) => {
+                        event.currentTarget.dataset.playing = "";
+                        reflectPlayback();
+                      }}
+                      onPause={reflectPlayback}
+                      onEnded={reflectPlayback}
+                      onError={() => {
+                        reflectPlayback();
+                        setFailedVideos((items) => [...items, video]);
+                      }}
+                    />
+                  </button>
+                  <a className={styles.reelLink} href={post.url} target="_blank" rel="noopener noreferrer" aria-label={instagramLabel}>
+                    <Instagram size={23} strokeWidth={1.65} aria-hidden />
+                  </a>
+                </div>
+              ) : (
+                <a className={styles.media} href={post.url} target="_blank" rel="noopener noreferrer" aria-label={instagramLabel} data-kind={post.kind}>
+                  {cover}
+                  <span className={styles.overlay} aria-hidden="true"><Instagram size={30} strokeWidth={1.65} /></span>
+                </a>
+              )}
             </li>
           );
         })}
       </ul>
-      <div className={styles.galleryActions}>
+      <div className={styles.galleryActions} data-has-preview={visiblePosts.some((post) => post.video && !failedVideos.includes(post.video)) || undefined}>
         {visiblePosts.length > 1 && (
           <div className={styles.galleryArrows} role="group" aria-label="Browse Instagram posts">
             <button type="button" aria-label="Previous Instagram post" aria-controls={galleryId} onClick={() => moveGallery(-1)}>
@@ -152,11 +213,6 @@ export function InstagramGallery({ posts, fallback }: { posts: InstagramPost[]; 
               <ChevronRight size={20} aria-hidden />
             </button>
           </div>
-        )}
-        {visiblePosts.some((post) => post.video && !failedVideos.includes(post.video)) && (
-          <button className={styles.playbackToggle} type="button" onClick={() => setPreviewsPaused(!previewsPaused)}>
-            {previewsPaused ? "Resume Reel previews" : "Pause Reel previews"}
-          </button>
         )}
       </div>
     </>

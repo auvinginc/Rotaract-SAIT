@@ -133,6 +133,13 @@
   .groupPhoto { aspect-ratio: 1.65; }
 }
 
+@media (max-width: 40rem) {
+  .hero {
+    min-height: 0;
+    padding-block: clamp(3.25rem, 8svh, 4.8rem) clamp(1.35rem, 4vw, 1.85rem);
+  }
+}
+
 .journey {
   --chapter-gutter: clamp(2.25rem, 5.2vw, 5.5rem);
   position: relative;

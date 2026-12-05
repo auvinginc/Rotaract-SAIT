@@ -1,10 +1,10 @@
 "use client";
 
-import { Instagram, Menu, X } from "lucide-react";
+import { Instagram, Linkedin, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { instagramUrl, joinUs, navigation } from "../data/club";
+import { instagramUrl, joinUs, linkedinUrl, navigation } from "../data/club";
 import { ClubLogo } from "./club-logo";
 
 export function SiteHeader() {
@@ -46,7 +46,7 @@ export function SiteHeader() {
         </button>
         <nav id="primary-nav" aria-label="Main navigation" className="primary-nav">
           {navigation.map(({ label, href }) => <Link key={href} href={href} aria-current={currentPage(href)}>{label}</Link>)}
-          <Link href={joinUs.href} className="button button-primary nav-join">{joinUs.label}</Link>
+          <a href={joinUs.href} className="button button-primary nav-join">{joinUs.label}</a>
         </nav>
       </div>
       <dialog id="mobile-menu" ref={drawer} className="mobile-menu" aria-label="Site menu" onClose={() => setIsOpen(false)}>
@@ -64,10 +64,15 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="mobile-menu-footer">
-            <Link href={joinUs.href} className="button button-primary" onClick={closeMenu}>{joinUs.label}</Link>
-            <a className="menu-toggle" href={instagramUrl} aria-label="Rotaract SAIT on Instagram">
-              <Instagram size={21} aria-hidden />
-            </a>
+            <a href={joinUs.href} className="button button-primary" onClick={closeMenu}>{joinUs.label}</a>
+            <div className="mobile-menu-socials">
+              <a className="menu-toggle" href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Rotaract SAIT on Instagram">
+                <Instagram size={21} aria-hidden />
+              </a>
+              <a className="menu-toggle" href={linkedinUrl} target="_blank" rel="noopener noreferrer" aria-label="Rotaract SAIT on LinkedIn">
+                <Linkedin size={21} aria-hidden />
+              </a>
+            </div>
           </div>
         </div>
       </dialog>

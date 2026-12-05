@@ -1,13 +1,15 @@
 import { ImageIcon } from "lucide-react";
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 type PhotoSlotProps = {
   label: string;
   variant?: string;
   image?: { name: string; alt: string; sizes: string };
+  children?: ReactNode;
 };
 
-export function PhotoSlot({ label, variant = "", image }: PhotoSlotProps) {
+export function PhotoSlot({ label, variant = "", image, children }: PhotoSlotProps) {
   return (
     <div className={`photo-slot ${variant}`}>
       {image ? (
@@ -21,6 +23,7 @@ export function PhotoSlot({ label, variant = "", image }: PhotoSlotProps) {
           </div>
         </>
       )}
+      {children}
     </div>
   );
 }

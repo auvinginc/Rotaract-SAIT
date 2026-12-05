@@ -32,7 +32,7 @@ export function InstagramSection() {
             <h2 id="instagram-title">Life, <em>lately.</em></h2>
             <p className={styles.description}>See what we’ve been up to, from volunteering in Calgary to time together on campus.</p>
           </div>
-          <a className={`button button-outline ${styles.follow}`} href={instagramUrl}>
+          <a className={`button button-outline ${styles.follow}`} href={instagramUrl} target="_blank" rel="noopener noreferrer">
             <Instagram size={18} aria-hidden="true" /> Follow Us on Instagram
           </a>
         </div>

@@ -4,7 +4,7 @@
   initial-value: 0deg;
 }
 
-.stage { min-width: 0; }
+.stage { position: relative; min-width: 0; }
 
 .track {
   display: flex;
@@ -21,7 +21,18 @@
 
 .slide { flex: 0 0 100%; min-width: 0; aspect-ratio: 1.55; scroll-snap-align: start; }
 .featureButton { display: none; }
+.rotationToggle { display: none; }
 .photo { height: 100%; }
+.motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+.motion[data-motion-visible] { opacity: 1; }
 .slide:first-child .photo {
   --photo-bg: #48162f;
   --photo-ink: #ffe7f0;
@@ -126,7 +137,7 @@
         scale(max(.73, calc(1 - .24 * var(--distance))));
     }
 
-    .track[data-rotation="finished"] .featureButton {
+    .track:is([data-rotation="started"], [data-rotation="finished"]) .featureButton {
       position: absolute;
       inset: 0;
       display: block;
@@ -137,6 +148,22 @@
     }
 
     .featureButton:focus-visible { outline-offset: -5px; }
+
+    .rotationToggle {
+      position: absolute;
+      right: .75rem;
+      bottom: .75rem;
+      z-index: 2;
+      display: grid;
+      width: 2.75rem;
+      height: 2.75rem;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--color-paper);
+      color: var(--color-cranberry);
+      cursor: pointer;
+    }
   }
 
   @media (min-width: 56rem) and (prefers-reduced-motion: no-preference) {
@@ -144,7 +171,7 @@
       animation: orbit var(--rotation-duration) cubic-bezier(.52, 0, .36, 1) both;
     }
 
-    .track[data-paused] { animation-play-state: paused; }
+    .track:is([data-paused], [data-motion-hold]) { animation-play-state: paused; }
     .track[data-rotation="finished"] {
       transition: --rotaract-hero-orbit 1.35s cubic-bezier(.52, 0, .36, 1);
     }

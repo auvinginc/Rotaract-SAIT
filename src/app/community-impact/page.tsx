@@ -2,6 +2,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PhotoSlot } from "../../components/photo-slot";
+import { joinUs } from "../../data/club";
 import { getPublishedImpact, impactHeroPhoto } from "../../data/impact";
 import { InitiativeShowcase } from "./initiative-showcase";
 import { OrganizationLogo } from "./impact-organization";
@@ -86,7 +87,7 @@ export default function CommunityImpactPage() {
             <p>Join us in creating meaningful change. Discover upcoming volunteering opportunities and find your own way to make a difference.</p>
             <div className={styles.joinActions}>
               <Link href="/events?category=volunteering#event-discovery" className="button button-light">Explore volunteering opportunities <ArrowRight size={17} aria-hidden /></Link>
-              <Link href="/#get-involved" className="button button-outline">Get involved with the club</Link>
+              <a href={joinUs.href} className="button button-outline">Get involved with the club</a>
             </div>
           </div>
         </div>
