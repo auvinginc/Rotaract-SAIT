@@ -28,12 +28,16 @@ export function EventDiscovery({ events, categories, initialCategory, initialNow
   const pendingFocus = useRef<string | null>(null);
 
   useEffect(() => {
-    const refresh = () => setNow(Date.now());
+    const refresh = () => {
+      if (!document.hidden) setNow(Date.now());
+    };
     const timer = window.setInterval(refresh, 30_000);
     window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
     return () => {
       window.clearInterval(timer);
       window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
     };
   }, []);
 

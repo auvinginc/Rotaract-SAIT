@@ -9,6 +9,7 @@ export const eligibilityLabels: Record<Eligibility, string> = {
 };
 
 const dateKeys = new Map<string, Intl.DateTimeFormat>();
+const dayFormats = new Map<string, Intl.DateTimeFormat>();
 
 export function dayKey(instant: Date | number | string, timeZone = clubTimeZone): string {
   let format = dateKeys.get(timeZone);
@@ -37,7 +38,13 @@ export function shiftMonth(month: string, amount: number): string {
 }
 
 export function formatDay(day: string, options: Intl.DateTimeFormatOptions): string {
-  return new Intl.DateTimeFormat("en-CA", { ...options, timeZone: "UTC" }).format(civilDate(day));
+  const key = JSON.stringify(options);
+  let format = dayFormats.get(key);
+  if (!format) {
+    format = new Intl.DateTimeFormat("en-CA", { ...options, timeZone: "UTC" });
+    dayFormats.set(key, format);
+  }
+  return format.format(civilDate(day));
 }
 
 export function eventDays(schedule: EventSchedule) {

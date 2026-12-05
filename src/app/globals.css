@@ -474,6 +474,13 @@ main h3 { font-size: clamp(1.15rem, 2vw, 1.55rem); letter-spacing: -.04em; line-
   .footer-nav { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 40rem) {
+  .site-header {
+    background: color-mix(in srgb, var(--color-paper) 98%, transparent);
+    backdrop-filter: none;
+  }
+}
+
 @media (max-width: 23rem) {
   .shell { width: calc(100% - 1.5rem); }
   .button { padding-inline: 1.1rem; }

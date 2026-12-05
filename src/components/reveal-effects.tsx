@@ -17,7 +17,10 @@ export function RevealEffects() {
       }
     }, { rootMargin: "0px 0px -6% 0px", threshold: 0.12 });
 
-    document.querySelectorAll("[data-reveal]").forEach((element) => observer.observe(element));
+    const phone = window.matchMedia("(max-width: 40rem)").matches;
+    document.querySelectorAll("[data-reveal]").forEach((element) => {
+      if (!phone || element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
+    });
     return () => observer.disconnect();
   }, []);
 

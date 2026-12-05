@@ -20,6 +20,7 @@ type CarouselControls = {
 export function HeroPhotoCarousel() {
   const track = useRef<HTMLUListElement>(null);
   const controls = useRef<CarouselControls>(null);
+  const visiblePage = useRef(0);
   const [page, setPage] = useState(0);
   const [featured, setFeatured] = useState(0);
   const [autoRotating, setAutoRotating] = useState(false);
@@ -224,7 +225,12 @@ export function HeroPhotoCarousel() {
         }}
         onScroll={(event) => {
           const { scrollLeft, clientWidth } = event.currentTarget;
-          if (clientWidth) setPage(Math.max(0, Math.min(heroPhotos.length - 1, Math.round(scrollLeft / clientWidth))));
+          if (!clientWidth) return;
+          const next = Math.max(0, Math.min(heroPhotos.length - 1, Math.round(scrollLeft / clientWidth)));
+          if (next !== visiblePage.current) {
+            visiblePage.current = next;
+            setPage(next);
+          }
           if (hasMotion) controls.current?.scrolled();
         }}
       >

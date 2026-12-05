@@ -4,7 +4,7 @@ import Link from "next/link";
 import { PhotoSlot } from "../../components/photo-slot";
 import { joinUs } from "../../data/club";
 import { eventRequestTime, getPublicEvents } from "../../lib/event-repository";
-import { clubTimeZone, dayKey, eligibilityLabels, eventAvailability, eventTiming, formatDay } from "../../lib/event-time";
+import { dayKey, eligibilityLabels, eventAvailability, eventTiming, formatDay } from "../../lib/event-time";
 import { EventDiscovery } from "./event-discovery";
 import { EventMotion } from "./event-motion";
 import { EventOpenLink } from "./event-open-link";
@@ -116,7 +116,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
       <section className={`shell ${styles.discovery}`} id="event-discovery" aria-labelledby="discovery-title">
         <div className={styles.discoveryIntro} data-event-reveal="discovery-intro">
           <h2 id="discovery-title">Find your next <em>opportunity.</em></h2>
-          <p>Calendar times are shown in Calgary time ({clubTimeZone}).</p>
+          <p>All times shown in Calgary time.</p>
         </div>
         <EventDiscovery key={initialCategory ?? "all"} events={events} categories={categories} initialCategory={initialCategory} initialNow={now} initialToday={dayKey(now)} />
       </section>

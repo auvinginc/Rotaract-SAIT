@@ -17,9 +17,9 @@ export function GetInvolvedEntrance() {
       }
     }, { threshold: 0.12 });
 
-    targets.forEach((target) => {
-      // Content already on screen when hydration finishes stays visible.
-      if (target.getBoundingClientRect().top < window.innerHeight) return;
+    // Read before adding classes so hydration does not interleave layout reads and writes.
+    const pending = Array.from(targets).filter((target) => target.getBoundingClientRect().top >= window.innerHeight);
+    pending.forEach((target) => {
       target.classList.add(styles.waiting);
       observer.observe(target);
     });

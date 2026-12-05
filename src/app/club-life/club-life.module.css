@@ -252,3 +252,98 @@
   .floatingPhoto[data-photo-position="right-upper"] { --layout-width: 39; }
   .floatingPhoto[data-photo-position="right-lower"] { --layout-width: 40; }
 }
+
+.photoLane { display: contents; }
+
+@media (width < 40rem) {
+  .hero {
+    --photo-band: min(28%, calc(50% - 7.35rem));
+    min-height: clamp(31rem, 77svh, 38.5rem);
+    padding-block: 2.9rem 3.7rem;
+  }
+
+  .foreground h1 { font-size: clamp(2.85rem, 12.3vw, 4.55rem); }
+  .eyebrow { margin-bottom: .7rem; }
+  .lead { max-width: 29ch; margin-top: .95rem; }
+
+  .photoLane {
+    position: absolute;
+    inset-inline: 0;
+    display: block;
+    height: var(--photo-band);
+    overflow: clip;
+    container-type: size;
+  }
+
+  .photoLane[data-band="upper"] { top: 0; }
+  .photoLane[data-band="lower"] { bottom: 0; }
+
+  .floatingPhoto {
+    width: min(calc(var(--phone-width) * 1cqw), 19.5rem);
+    aspect-ratio: 1.63;
+    transform: translate3d(calc(var(--phone-x) * 1cqw - 50%), calc(var(--phone-y) * 1cqh - 50%), 0) rotate(var(--phone-tilt));
+  }
+
+  .floatingPhoto[data-photo-position="left-upper"] {
+    --phone-width: 60; --phone-x: 19; --phone-y: 48; --phone-tilt: 9deg; --phone-phase: .33;
+  }
+
+  .floatingPhoto[data-photo-position="right-upper"] {
+    --phone-width: 48; --phone-x: 92; --phone-y: 38; --phone-tilt: -10deg; --phone-phase: .72;
+  }
+
+  .floatingPhoto[data-photo-position="left-lower"] {
+    --phone-width: 52; --phone-x: 9; --phone-y: 58; --phone-tilt: 10deg; --phone-phase: .72;
+  }
+
+  .floatingPhoto[data-photo-position="right-lower"] {
+    --phone-width: 64; --phone-x: 78; --phone-y: 45; --phone-tilt: -7deg; --phone-phase: .33;
+  }
+
+  .floatingPhoto .photoSurface { box-shadow: 0 .16rem 0 #fffaf1c9, 0 .6rem 1.15rem #43281828; }
+  .rearField { mask-image: none; }
+  .rearPhoto {
+    --layout-width: 29;
+    filter: none;
+    opacity: .32;
+  }
+  .rearPhoto:not([data-photo-position="rear-top"], [data-photo-position="rear-bottom-right"]) { display: none; }
+  .rearPhoto[data-photo-position="rear-top"] { --layout-home-y: 6; }
+  .rearPhoto[data-photo-position="rear-bottom-right"] { --layout-home-y: 94; }
+  .rearPhoto .photoSurface { box-shadow: 0 .4rem .8rem #42261924; }
+
+  .scrollLink { bottom: .6rem; }
+  .playback {
+    right: max(.55rem, env(safe-area-inset-right));
+    bottom: .6rem;
+    border: none;
+    background: none;
+  }
+
+  .playback::before {
+    position: absolute;
+    inset: .4rem;
+    border: 1px solid #bc16534d;
+    border-radius: 50%;
+    background: var(--color-paper);
+    content: "";
+  }
+
+  .playback svg { position: relative; width: 15px; height: 15px; }
+}
+
+@media (width < 40rem) and (prefers-reduced-motion: no-preference) {
+  .floatingPhoto {
+    animation-name: phone-photo-drift;
+    animation-duration: 65s;
+    animation-delay: calc(-65s * var(--phone-phase));
+  }
+
+  .photoLane[data-band="lower"] .floatingPhoto { animation-direction: reverse; }
+}
+
+@keyframes phone-photo-drift {
+  0% { transform: translate3d(calc(-43cqw - 50%), calc(var(--phone-y) * 1cqh - 50%), 0) rotate(calc(var(--phone-tilt) - 2deg)); }
+  50% { transform: translate3d(calc(50cqw - 50%), calc((var(--phone-y) + 6) * 1cqh - 50%), 0) rotate(var(--phone-tilt)); }
+  100% { transform: translate3d(calc(143cqw - 50%), calc(var(--phone-y) * 1cqh - 50%), 0) rotate(calc(var(--phone-tilt) + 2deg)); }
+}

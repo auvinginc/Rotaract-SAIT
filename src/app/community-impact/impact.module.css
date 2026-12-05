@@ -541,10 +541,35 @@
   .approach, .joinInner { grid-template-columns: minmax(0, 1fr); }
   .storyLead { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
   .storyImage { grid-area: auto; }
-  .storyCard { --story-summary-lines: 4; grid-area: auto; margin: -1.1rem .55rem 0; }
+  .storyCard {
+    grid-area: auto;
+    min-block-size: 0;
+    margin: -1.4rem .55rem 0;
+    padding: clamp(.95rem, 3.7vw, 1.45rem);
+  }
+  .storyCard h3, .storySummary, .storyCategory, .thumbnailTitle {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    overflow-wrap: anywhere;
+  }
+  .storyCard h3 { line-height: 1.12; }
+  .storyActions { flex-flow: row wrap; align-items: center; gap: .1rem .85rem; }
   .storyPhoto { aspect-ratio: 1.62; }
-  .filmstrip { grid-auto-columns: calc((100% - .9rem) / 2.25); }
-  .thumbnailPhoto { aspect-ratio: 1.8; }
+  .selector { grid-template-columns: 1fr auto auto; gap: 0 .45rem; }
+  .selectorArrow { grid-row: 2; }
+  .selectorArrow:first-child { grid-column: 2; }
+  .selectorArrow:last-child { grid-column: 3; }
+  .filmstrip {
+    grid-area: 1 / 1 / 2 / -1;
+    grid-auto-columns: calc((100% - .65rem) / 2.25);
+    margin: -.25rem 0 0;
+    padding: .9rem .85rem .95rem;
+    scroll-padding-inline: .85rem;
+  }
+  .thumbnail { gap: .4rem; padding: .32rem; }
+  .thumbnailPhoto { aspect-ratio: 2.05; }
+  .thumbnailTitle { padding: .03rem .16rem .25rem; line-height: 1.33; }
   .organizationList { grid-auto-columns: minmax(14rem, 67%); }
   .dialogCopy { grid-template-columns: minmax(0, 1fr); }
 }
@@ -555,8 +580,10 @@
 
 @media (max-width: 26rem) {
   .hero h1 { font-size: clamp(3rem, 13vw, 3.65rem); }
-  .storyCard { --story-card-chrome: 10.3rem; }
   .storyPhoto :global(.photo-label) { bottom: 1.15rem; }
-  .filmstrip { grid-auto-columns: calc((100% - .45rem) / 1.8); }
-  .thumbnailTitle { font-size: .75rem; }
+  .filmstrip { grid-auto-columns: calc((100% - .5rem) / 2); }
+}
+
+@media (max-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .thumbnail { transition-property: transform, background-color, border-color, color; }
 }
