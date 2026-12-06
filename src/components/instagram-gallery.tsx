@@ -2,7 +2,7 @@
 
 import { ChevronLeft, ChevronRight, Instagram } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { InstagramPost } from "../data/instagram";
 import styles from "./instagram-section.module.css";
 
@@ -16,7 +16,7 @@ const kindLabels = {
 
 type DataConnection = EventTarget & { saveData?: boolean };
 
-export function InstagramGallery({ posts, fallback }: { posts: InstagramPost[]; fallback: ReactNode }) {
+export function InstagramGallery({ posts }: { posts: InstagramPost[] }) {
   const gallery = useRef<HTMLUListElement>(null);
   const galleryId = useId();
   const pausedByUser = useRef(new WeakSet<HTMLVideoElement>());
@@ -25,7 +25,7 @@ export function InstagramGallery({ posts, fallback }: { posts: InstagramPost[]; 
   const [failedImages, setFailedImages] = useState<string[]>([]);
   const [failedVideos, setFailedVideos] = useState<string[]>([]);
   const visiblePosts = posts.filter((post): post is InstagramPost & { thumbnail: string } =>
-    !!post.thumbnail && !failedImages.includes(post.thumbnail),
+    !!post.thumbnail,
   );
 
   useEffect(() => {
@@ -87,7 +87,7 @@ export function InstagramGallery({ posts, fallback }: { posts: InstagramPost[]; 
       reducedData.removeEventListener("change", updatePlayback);
       connection?.removeEventListener("change", updatePlayback);
     };
-  }, [posts, failedImages, failedVideos]);
+  }, [posts, failedVideos]);
 
   function reflectPlayback() {
     const player = Array.from(gallery.current?.querySelectorAll("video") ?? [])
@@ -117,7 +117,7 @@ export function InstagramGallery({ posts, fallback }: { posts: InstagramPost[]; 
     });
   }
 
-  if (!visiblePosts.length) return fallback;
+  if (!visiblePosts.length) return null;
 
   function moveGallery(direction: -1 | 1) {
     const list = gallery.current;
@@ -144,7 +144,10 @@ export function InstagramGallery({ posts, fallback }: { posts: InstagramPost[]; 
           const video = post.video && !failedVideos.includes(post.video) ? post.video : undefined;
           const description = post.alt || post.caption || `item ${index + 1}`;
           const instagramLabel = `Open the Rotaract SAIT Instagram ${kindLabels[post.kind]}: ${description} (new tab)`;
-          const cover = (
+          // Keep the post and its aspect-ratio box in place if the cover fails.
+          const cover = failedImages.includes(thumbnail) ? (
+            <span className={styles.mediaUnavailable} aria-hidden="true"><Instagram size={26} strokeWidth={1.55} /></span>
+          ) : (
             <Image
               src={thumbnail}
               alt=""

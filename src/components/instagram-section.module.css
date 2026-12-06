@@ -58,6 +58,15 @@
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: var(--media-radius);
+  background: var(--blush);
+}
+
+.mediaUnavailable {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--color-cranberry);
 }
 
 .media img, .video {

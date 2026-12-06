@@ -23,8 +23,10 @@ export const executiveRecruitment: ExecutiveRecruitment = {
   applicationUrl: "https://forms.cloud.microsoft/pages/responsepage.aspx?id=gyEv9Wef0kq2Vm91T-GWy3t9dUvPq_5ClbKhrCDZ2qlURjAyNFlNWE5YRk5YT1JRVVhVWkZRMTE1US4u&route=shorturl",
 };
 
+export const homeHref = "/";
+
 export const navigation = [
-  { label: "Home", href: "/#home" },
+  { label: "Home", href: homeHref },
   { label: "About", href: "/about" },
   { label: "Community Impact", href: "/community-impact" },
   { label: "Club Life", href: "/club-life" },

@@ -1,5 +1,4 @@
 import { Instagram } from "lucide-react";
-import { Suspense } from "react";
 import { instagramUrl } from "../data/club";
 import { getInstagramPosts } from "../lib/instagram";
 import { InstagramGallery } from "./instagram-gallery";
@@ -17,12 +16,9 @@ function ProfilePreview() {
   );
 }
 
-async function InstagramFeed() {
+export async function InstagramSection() {
+  // Choose the compact fallback or gallery before the page has a scrollable layout.
   const posts = await getInstagramPosts();
-  return posts.length ? <InstagramGallery posts={posts} fallback={<ProfilePreview />} /> : <ProfilePreview />;
-}
-
-export function InstagramSection() {
   return (
     <section className={styles.section} id="instagram" aria-labelledby="instagram-title">
       <div className="shell">
@@ -36,9 +32,7 @@ export function InstagramSection() {
             <Instagram size={18} aria-hidden="true" /> Follow Us on Instagram
           </a>
         </div>
-        <Suspense fallback={<ProfilePreview />}>
-          <InstagramFeed />
-        </Suspense>
+        {posts.length ? <InstagramGallery posts={posts} /> : <ProfilePreview />}
       </div>
     </section>
   );

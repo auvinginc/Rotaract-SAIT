@@ -1,8 +1,9 @@
 import { Instagram, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
-import { clubEmail, contactHref, instagramUrl, joinUs, linkedinUrl, navigation } from "../data/club";
+import { clubEmail, contactHref, homeHref, instagramUrl, joinUs, linkedinUrl, navigation } from "../data/club";
 import { visibleClubResources } from "../data/club-resources";
 import { ClubLogo } from "./club-logo";
+import { HomeLink } from "./home-link";
 
 export function SiteFooter() {
   return (
@@ -10,13 +11,15 @@ export function SiteFooter() {
       <div className="shell">
         <div className="footer-grid">
           <div className="footer-brand">
-            <Link href="/#home" className="logo-link"><ClubLogo /></Link>
+            <HomeLink className="logo-link"><ClubLogo /></HomeLink>
             <p>Southern Alberta Institute of Technology<br /> Calgary, Alberta</p>
           </div>
           <div>
             <h2>Explore</h2>
             <nav aria-label="Footer navigation" className="footer-nav">
-              {navigation.map(({ label, href }) => <Link href={href} key={href}>{label}</Link>)}
+              {navigation.map(({ label, href }) => href === homeHref
+                ? <HomeLink key={href}>{label}</HomeLink>
+                : <Link href={href} key={href}>{label}</Link>)}
               {visibleClubResources().length > 0 && <Link href="/get-involved#resources">Resources</Link>}
               <a href={joinUs.href}>{joinUs.label}</a>
               <Link href={contactHref}>Contact</Link>
@@ -34,7 +37,7 @@ export function SiteFooter() {
             <p>© {new Date().getFullYear()} Rotaract Club of SAIT</p>
             <p>Designed and developed by <a href="https://www.auving.com/" target="_blank" rel="noopener noreferrer">Auving</a></p>
           </div>
-          <a href="#main-content">Back to top</a>
+          <HomeLink backToTop>Back to top</HomeLink>
         </div>
       </div>
     </footer>

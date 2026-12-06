@@ -24,6 +24,9 @@ html {
   scroll-padding-top: 6.5rem;
 }
 
+/* Homepage links animate explicit clicks. Reload and restoration use native scrolling. */
+html:has(.home-page) { scroll-behavior: auto; }
+
 body {
   margin: 0;
   background: var(--color-paper);
@@ -122,6 +125,8 @@ main h3 { font-size: clamp(1.15rem, 2vw, 1.55rem); letter-spacing: -.04em; line-
 .hero {
   padding-block: clamp(3.6rem, 6.1vw, 6.25rem) clamp(2rem, 4vw, 3.7rem);
 }
+
+.home-page .hero { overflow-anchor: none; }
 
 .hero-copy { text-align: center; }
 .hero-eyebrow { display: flex; justify-content: center; align-items: center; gap: .65rem; }

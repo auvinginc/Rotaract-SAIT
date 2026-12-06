@@ -4,8 +4,9 @@ import { Instagram, Linkedin, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { instagramUrl, joinUs, linkedinUrl, navigation } from "../data/club";
+import { homeHref, instagramUrl, joinUs, linkedinUrl, navigation } from "../data/club";
 import { ClubLogo } from "./club-logo";
+import { HomeLink } from "./home-link";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -20,7 +21,7 @@ export function SiteHeader() {
   }, []);
 
   const closeMenu = () => drawer.current?.close();
-  const currentPage = (href: string) => {
+  const currentPage = (href: string): "page" | undefined => {
     const path = href.split("#")[0];
     return (pathname === path || (path !== "/" && pathname.startsWith(`${path}/`))) ? "page" : undefined;
   };
@@ -28,7 +29,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <Link href="/#home" className="logo-link"><ClubLogo /></Link>
+        <HomeLink className="logo-link"><ClubLogo /></HomeLink>
         <button
           type="button"
           className="menu-toggle"
@@ -45,23 +46,28 @@ export function SiteHeader() {
           <span className="sr-only">Open menu</span>
         </button>
         <nav id="primary-nav" aria-label="Main navigation" className="primary-nav">
-          {navigation.map(({ label, href }) => <Link key={href} href={href} aria-current={currentPage(href)}>{label}</Link>)}
+          {navigation.map(({ label, href }) => href === homeHref
+            ? <HomeLink key={href} aria-current={currentPage(href)}>{label}</HomeLink>
+            : <Link key={href} href={href} aria-current={currentPage(href)}>{label}</Link>)}
           <a href={joinUs.href} className="button button-primary nav-join">{joinUs.label}</a>
         </nav>
       </div>
       <dialog id="mobile-menu" ref={drawer} className="mobile-menu" aria-label="Site menu" onClose={() => setIsOpen(false)}>
         <div className="mobile-menu-inner">
           <div className="mobile-menu-header">
-            <Link href="/#home" className="logo-link" onClick={closeMenu}><ClubLogo /></Link>
+            <HomeLink className="logo-link" onClick={closeMenu}><ClubLogo /></HomeLink>
             <button className="menu-toggle" type="button" onClick={closeMenu} autoFocus>
               <X aria-hidden />
               <span className="sr-only">Close menu</span>
             </button>
           </div>
           <nav className="mobile-menu-links" aria-label="Mobile navigation">
-            {navigation.map(({ label, href }, index) => (
-              <Link key={href} href={href} aria-current={currentPage(href)} onClick={closeMenu} style={{ "--link-index": index } as CSSProperties}>{label}</Link>
-            ))}
+            {navigation.map(({ label, href }, index) => {
+              const props = { "aria-current": currentPage(href), onClick: closeMenu, style: { "--link-index": index } as CSSProperties };
+              return href === homeHref
+                ? <HomeLink key={href} {...props}>{label}</HomeLink>
+                : <Link key={href} href={href} {...props}>{label}</Link>;
+            })}
           </nav>
           <div className="mobile-menu-footer">
             <a href={joinUs.href} className="button button-primary" onClick={closeMenu}>{joinUs.label}</a>
