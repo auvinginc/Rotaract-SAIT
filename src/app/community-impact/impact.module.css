@@ -164,11 +164,11 @@
 .storyCard h3, .dialogHeader h3 {
   margin-block: .25rem .45rem;
   font-size: var(--story-title-size, clamp(1.65rem, 3vw, 2.85rem));
-  line-height: 1.03;
+  line-height: 1.12;
   overflow-wrap: anywhere;
 }
 .storySummary { color: var(--muted); }
-.storyCard h3, .storySummary, .storyCategory, .thumbnailTitle {
+.storySummary, .storyCategory {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
@@ -288,7 +288,7 @@
   color: var(--photo-ink);
 }
 .thumbnailPhoto img { object-fit: cover; }
-.thumbnailTitle { padding: 0 .2rem .28rem; font-size: .81rem; font-weight: 800; line-height: 1.3; }
+.thumbnailTitle { padding: 0 .2rem .28rem; font-size: .81rem; font-weight: 800; line-height: 1.33; overflow-wrap: anywhere; }
 
 .directory {
   margin-top: clamp(1.25rem, 3vw, 2.35rem);
@@ -497,8 +497,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .heroVisual { animation: expose-frame 1.22s var(--ease-out) both; }
-  .hero h1 span { animation: set-type .72s var(--ease-out) .11s both; }
-  .hero h1 em { animation: set-type .78s var(--ease-out) .21s both; }
+  .hero h1 span { animation: set-type .72s var(--ease-out) .11s backwards; }
+  .hero h1 em { animation: set-type .78s var(--ease-out) .21s backwards; }
   .heroLead, .heroLink { animation: show-detail .62s var(--ease-out) .38s both; }
   .filmstrip, .organizationList { scroll-behavior: smooth; }
   .storyImage { animation: swap-initiative .56s var(--ease-out) both; }
@@ -547,13 +547,12 @@
     margin: -1.4rem .55rem 0;
     padding: clamp(.95rem, 3.7vw, 1.45rem);
   }
-  .storyCard h3, .storySummary, .storyCategory, .thumbnailTitle {
+  .storySummary, .storyCategory {
     display: block;
     overflow: visible;
     -webkit-line-clamp: unset;
     overflow-wrap: anywhere;
   }
-  .storyCard h3 { line-height: 1.12; }
   .storyActions { flex-flow: row wrap; align-items: center; gap: .1rem .85rem; }
   .storyPhoto { aspect-ratio: 1.62; }
   .selector { grid-template-columns: 1fr auto auto; gap: 0 .45rem; }

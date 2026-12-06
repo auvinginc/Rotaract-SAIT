@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { createEntranceObserver } from "../../components/entrance-observer";
 import styles from "./about.module.css";
 
 export function StoryJourney({ children }: { children: ReactNode }) {
@@ -11,15 +12,15 @@ export function StoryJourney({ children }: { children: ReactNode }) {
     if (!journey) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    const cues = journey.querySelectorAll("[data-story-reveal]");
-    const entrances = typeof IntersectionObserver === "undefined" ? null : new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-
-        target.setAttribute("data-story-entered", "");
-        entrances?.unobserve(target);
-      }
-    }, { rootMargin: "0px 0px 24px", threshold: 0.04 });
+    const entrances = createEntranceObserver({
+      root: journey,
+      threshold: .04,
+      setState(element, state) {
+        element.toggleAttribute("data-story-pending", state === "pending");
+        element.toggleAttribute("data-story-entered", state === "entered");
+      },
+    });
+    entrances.watch(journey.querySelectorAll<HTMLElement>("[data-story-reveal]"));
 
     const brushes = Array.from(journey.querySelectorAll<SVGSVGElement>("[data-story-brush]"));
     let geometry: { start: number; distance: number }[] | undefined;
@@ -71,7 +72,6 @@ export function StoryJourney({ children }: { children: ReactNode }) {
     });
 
     const updateMotion = () => {
-      entrances?.disconnect();
       journey.toggleAttribute("data-story-motion", motion.matches);
       if (!motion.matches) {
         visibility?.disconnect();
@@ -79,9 +79,6 @@ export function StoryJourney({ children }: { children: ReactNode }) {
       }
 
       visibility?.observe(journey);
-      cues.forEach((cue) => {
-        if (!cue.hasAttribute("data-story-entered")) entrances?.observe(cue);
-      });
       schedulePaint();
     };
 
@@ -95,7 +92,7 @@ export function StoryJourney({ children }: { children: ReactNode }) {
     updateMotion();
 
     return () => {
-      entrances?.disconnect();
+      entrances.disconnect();
       visibility?.disconnect();
       resize?.disconnect();
       window.cancelAnimationFrame(frame);

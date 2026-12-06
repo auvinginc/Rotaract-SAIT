@@ -405,17 +405,22 @@
   .signature path { stroke-dasharray: 1; animation: underline-in .55s var(--ease-out) .54s both; }
   .heroActions > * { animation: quiet-in .54s var(--ease-out) .5s both; }
   .heroActions a { animation-delay: .59s; }
-  .heroActions a:focus { animation: none; }
+  .heroActions a:focus { opacity: 1 !important; translate: none !important; }
 
   .waiting:not(:focus-within) { opacity: 0; }
-  .sectionTitle.revealed h2 { animation: heading-in .7s var(--ease-out) both; }
+  .sectionTitle.revealed h2 { animation: heading-in .7s var(--ease-out) backwards; }
   .sectionTitle.revealed > p { animation: quiet-in .42s ease-out both; }
   .panel.revealed { animation: panel-in .64s var(--ease-out) both; }
   .executive.revealed { animation-delay: .09s; }
   .questions.revealed { animation: quiet-in .66s var(--ease-out) both; }
   .answerContent { animation: quiet-in .22s ease-out both; }
 
-  .revealed:not(.contactPanel):focus-within { animation: none; }
+  :is(.panel, .questions).revealed:focus-within {
+    opacity: 1 !important;
+    translate: none !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
 
   .contactPanel.revealed { animation: quiet-in .58s var(--ease-out) backwards; }
   .contactPanel.revealed::before { animation: contact-curve-in .78s var(--ease-out) .08s backwards; }
@@ -587,7 +592,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .benefitsTitle.revealed h2,
-  .resourcesTitle.revealed h2 { animation: heading-in .73s var(--ease-out) both; }
+  .resourcesTitle.revealed h2 { animation: heading-in .73s var(--ease-out) backwards; }
   .benefitsTitle.revealed > p,
   .resourcesTitle.revealed > p { animation: quiet-in .5s var(--ease-out) both; }
   .resourcesTitle.revealed > p:last-child { animation-delay: .12s; }

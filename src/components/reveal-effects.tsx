@@ -1,27 +1,23 @@
 "use client";
 
 import { useEffect } from "react";
+import { createEntranceObserver } from "./entrance-observer";
 
 export function RevealEffects() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
-      return;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-revealed");
-          observer.unobserve(entry.target);
-        }
-      }
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.12 });
-
-    const phone = window.matchMedia("(max-width: 40rem)").matches;
-    document.querySelectorAll("[data-reveal]").forEach((element) => {
-      if (!phone || element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
+    const root = document.querySelector<HTMLElement>("#main-content");
+    if (!root) return;
+    const entrances = createEntranceObserver({
+      root,
+      threshold: .12,
+      rootMargin: "0px 0px -6% 0px",
+      setState(element, state) {
+        element.toggleAttribute("data-reveal-pending", state === "pending");
+        element.classList.toggle("is-revealed", state === "entered");
+      },
     });
-    return () => observer.disconnect();
+    entrances.watch(root.querySelectorAll<HTMLElement>("[data-reveal]"));
+    return entrances.disconnect;
   }, []);
 
   return null;

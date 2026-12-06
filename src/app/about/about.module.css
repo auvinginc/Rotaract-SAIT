@@ -85,7 +85,7 @@
 
 @keyframes about-title-in {
   from { opacity: 0; clip-path: inset(0 -5% 60%); transform: translateY(.17em); }
-  to { opacity: 1; clip-path: inset(0 -5% -15%); transform: translateY(0); }
+  to { opacity: 1; clip-path: inset(-.15em -.18em -.3em); transform: translateY(0); }
 }
 
 @keyframes about-letter-draw {
@@ -105,7 +105,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .heroEyebrow { animation: about-fade-up .48s var(--ease-out) both; }
-  .heroFirstLine { animation: about-title-in .68s var(--ease-out) .21s both; }
+  .heroFirstLine { animation: about-title-in .68s var(--ease-out) .21s backwards; }
   .letterStroke {
     stroke-dasharray: 1 1.02;
     animation: about-letter-draw .62s cubic-bezier(.42, 0, .24, 1) calc(.72s + var(--letter-index) * .11s) both;
@@ -611,6 +611,7 @@
 .networkBranch h3::before { transform-origin: left; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .journey [data-story-pending] { opacity: 0; }
   .journey[data-story-motion] .brushReveal {
     stroke-dasharray: 1.02 1.22;
     stroke-dashoffset: var(--brush-offset, 1.18);
@@ -645,7 +646,7 @@
   .profile:nth-child(3n + 2) { --portrait-delay: .09s; }
   .profile:nth-child(3n) { --portrait-delay: .18s; }
 
-  .closing[data-story-entered] h2 { animation: closing-title .79s var(--ease-out) both; }
+  .closing[data-story-entered] h2 { animation: closing-title .79s var(--ease-out) backwards; }
   .closing[data-story-entered] .closingActions { animation: reveal-profile .48s var(--ease-out) .27s both; }
   .networkBranch details:focus-within, .closingActions:focus-within {
     opacity: 1 !important;

@@ -355,6 +355,7 @@ main h3 { font-size: clamp(1.15rem, 2vw, 1.55rem); letter-spacing: -.04em; line-
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  [data-reveal-pending] { opacity: 0; }
   .hero-copy, .hero-figure, [data-reveal].is-revealed { animation: entrance .8s var(--ease-out) both; }
   .hero-figure { animation-delay: .1s; }
 }

@@ -241,12 +241,17 @@
   }
 
   .label[data-fellowship-state="entered"],
-  .yearbook[data-fellowship-state="entered"] > a:not(:focus) {
+  .yearbook[data-fellowship-state="entered"] > a {
     animation: settle-caption .46s var(--ease-out) 60ms both;
   }
 
+  .yearbook[data-fellowship-state="entered"] > a:focus {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
   .title[data-fellowship-state="entered"] > * {
-    animation: reveal-type .72s var(--ease-out) 40ms both;
+    animation: reveal-type .72s var(--ease-out) 40ms backwards;
   }
 
   .title[data-fellowship-state="entered"] > em { animation-delay: 105ms; }
@@ -275,7 +280,7 @@
 
 @keyframes reveal-type {
   from { clip-path: inset(100% -.15em -.19em); transform: translateY(.17em); }
-  to { clip-path: inset(-.15em -.15em -.19em); transform: translateY(0); }
+  to { clip-path: inset(-.18em -.2em -.3em); transform: translateY(0); }
 }
 
 @keyframes settle-copy {

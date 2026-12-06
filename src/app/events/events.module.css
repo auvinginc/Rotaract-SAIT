@@ -468,20 +468,21 @@
   .heroInk path:nth-child(2) { animation-delay: .86s; }
   .heroInk path:nth-child(3) { animation-delay: .99s; }
   .heroInk path:nth-child(4) { animation-delay: 1.09s; }
+  .eventsPage [data-event-pending] { opacity: 0; }
   .featureFrame[data-event-revealed] { animation: feature-aperture 1s var(--event-glide) backwards; }
   .featureFrame[data-event-revealed] .featurePhoto { animation: feature-pull-back 1.12s var(--event-glide) backwards; }
   .featureMedia figcaption[data-event-revealed] { animation: feature-date-in .72s var(--event-glide) .18s backwards; }
   .featureCopy h2[data-event-revealed] {
     animation: event-editorial-in .86s var(--event-glide) backwards;
   }
-  .discoveryIntro:is([data-event-pending], [data-event-revealed]) h2 {
+  .discoveryIntro[data-event-revealed] h2 {
     animation: event-discovery-in 1.05s cubic-bezier(.34,.09,.23,1) backwards;
   }
   .eventsPage [data-event-reveal="feature-summary"][data-event-revealed],
   .featureFacts[data-event-revealed], .eventsPage [data-event-reveal="feature-link"][data-event-revealed],
   .toolbar[data-event-revealed] { animation: event-copy-in .67s var(--event-glide) .12s backwards; }
-  .discoveryIntro:is([data-event-pending], [data-event-revealed]) p,
-  .joinInner:is([data-event-pending], [data-event-revealed]) > div {
+  .discoveryIntro[data-event-revealed] p,
+  .joinInner[data-event-revealed] > div {
     animation: hero-rise .67s var(--event-glide) .12s backwards;
   }
   .featureFacts[data-event-revealed] { animation-delay: .2s; }
@@ -496,13 +497,11 @@
   .dayButton > span, .dayCount, .calendarEvent, .moreOnDay { animation: event-marker-in .38s var(--event-glide) backwards; }
   .calendarCell { transition: background-color .25s ease, box-shadow .25s ease; }
   .rowLink, .dayButton, .toolbar button, .monthControls button { transition: background-color .22s ease, color .22s ease, border-color .22s ease; }
-  .joinInner:is([data-event-pending], [data-event-revealed]) h2 {
+  .joinInner[data-event-revealed] h2 {
     transform-origin: left center;
     animation: event-finale-in 1.15s cubic-bezier(.34,.09,.23,1) backwards;
   }
-  .joinInner:is([data-event-pending], [data-event-revealed]) > div { animation-delay: .23s; }
-  .discoveryIntro[data-event-pending] > :is(h2, p),
-  .joinInner[data-event-pending] > :is(h2, div) { animation-play-state: paused; }
+  .joinInner[data-event-revealed] > div { animation-delay: .23s; }
   .eventsPage [data-event-revealed]:focus-within, .joinInner[data-event-revealed] > div:focus-within,
   .discoveryView:focus-within, .heroCopy .textAction:focus-visible {
     opacity: 1 !important;
