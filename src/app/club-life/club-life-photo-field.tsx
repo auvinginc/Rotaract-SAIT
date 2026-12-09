@@ -93,21 +93,23 @@ export function ClubLifePhotoField({ photos }: { photos: ClubLifePhoto[] }) {
         {near.map((lane, index) => {
           const photo = photos[(replacements[index] ?? index) % photos.length];
           return (
-            <div key={lane.id} className={styles.photoLane} data-band={lane.id.endsWith("lower") ? "lower" : "upper"}>
-              <figure className={styles.floatingPhoto} data-photo-position={lane.id} data-side={lane.id.startsWith("left") ? "left" : "right"} style={{
-                "--home-x": lane.x, "--home-y": lane.y, "--shoulder": lane.shoulder, "--edge": lane.edge,
-                "--width": lane.width, "--max-width": lane.limit, "--aspect": lane.ratio, "--tilt": `${lane.tilt}deg`,
-                "--seconds": lane.seconds, "--phase": lane.phase, "--arrival-delay": `${.12 + index * .055}s`,
-                "--focal-desktop": photo.focalPoint.desktop, "--focal-mobile": photo.focalPoint.mobile,
-              } as CSSProperties} onAnimationIteration={() => advance(index)}>
-                <div className={styles.photoSurface}>
-                  <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 40rem) 65vw, (max-width: 48rem) 52vw, (max-width: 75rem) 36vw, 29vw"
-                    preload={index === 0 && replacements[index] === undefined}
-                    loading={index === 3 ? "lazy" : index === 0 && replacements[index] === undefined ? undefined : "eager"} draggable={false} />
-                </div>
-                {photo.caption && <figcaption className="sr-only">{photo.caption}</figcaption>}
-              </figure>
-            </div>
+            <figure key={lane.id} className={styles.floatingPhoto} data-photo-position={lane.id} data-side={lane.id.startsWith("left") ? "left" : "right"} style={{
+              "--home-x": lane.x, "--home-y": lane.y, "--shoulder": lane.shoulder, "--edge": lane.edge,
+              "--width": lane.width, "--max-width": lane.limit, "--aspect": lane.ratio, "--tilt": `${lane.tilt}deg`,
+              "--seconds": lane.seconds, "--phase": lane.phase, "--arrival-delay": `${.12 + index * .055}s`,
+              "--focal-desktop": photo.focalPoint.desktop, "--focal-mobile": photo.focalPoint.mobile,
+            } as CSSProperties} onAnimationIteration={() => {
+              // Swap photos only on paths that leave the stage before looping.
+              if ((lane.id === "left-upper" || lane.id === "right-lower") && matchMedia("(width < 40rem)").matches) return;
+              advance(index);
+            }}>
+              <div className={styles.photoSurface}>
+                <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 40rem) 65vw, (max-width: 48rem) 52vw, (max-width: 75rem) 36vw, 29vw"
+                  preload={index === 0 && replacements[index] === undefined}
+                  loading={index === 3 ? "lazy" : index === 0 && replacements[index] === undefined ? undefined : "eager"} draggable={false} />
+              </div>
+              {photo.caption && <figcaption className="sr-only">{photo.caption}</figcaption>}
+            </figure>
           );
         })}
       </div>

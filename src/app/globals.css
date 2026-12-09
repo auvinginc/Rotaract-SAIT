@@ -380,6 +380,7 @@ main h3 { font-size: clamp(1.15rem, 2vw, 1.55rem); letter-spacing: -.04em; line-
   .primary-nav { display: none; }
 
   html:has(.mobile-menu[open]), body:has(.mobile-menu[open]) { overflow: hidden; }
+  html:has(.mobile-menu[open]) { scroll-behavior: auto; }
 
   .mobile-menu {
     position: fixed;
