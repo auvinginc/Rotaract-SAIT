@@ -38,13 +38,13 @@ AGENTS.md         Project conventions for future Codex sessions
 
 ## Updating content
 
-- Edit homepage copy in `src/app/page.tsx` and About copy in `src/app/about/page.tsx`. Update common links, activities, projects, and events in `src/data/club.ts`.
+- Edit homepage copy in `src/app/(public)/page.tsx` and About copy in `src/app/(public)/about/page.tsx`. Update common links, activities, projects, and events in `src/data/club.ts`.
 - Update the executive term, roster, and About photo slots in `src/data/about.ts`. Add approved portrait files under `public/images/` and set each portrait’s `name` and `alt`. Include bios, programs of study, and LinkedIn URLs once approved. Visitors can reach the directory at `/about#our-team`.
 - Manage Community Impact initiatives and organizations in `src/data/impact.ts`. The directory includes published initiatives and loads additional results in batches. The showcase uses featured initiatives in display order. Set each initiative’s organization IDs to connect the records. Put approved photos under `public/images/` and include a source and period for any verified metric. Add a current organization logo and set its approval to `approved` once permission is confirmed.
 - Before public launch, confirm Rotaract SAIT’s Ronald McDonald House Alberta dinner volunteering details with the club. The organization’s public site verifies its volunteer program.
 - When dates are confirmed, replace sample event entries with approved titles, categories, dates, times, venues, and Rubric links. Remove the `sample` flag from confirmed entries. Add an optional image with descriptive alt text.
 - To add photos, place approved club photographs in `public/images/`. Set the relevant `image` entry in `src/data/club.ts` for activities, projects, and events. For the hero and Club Life galleries, set the `image.name` and `image.alt` fields in `src/data/club.ts`. Use optimized JPEG or WebP files and check the crop on mobile and desktop.
-- Theme variables are in `src/app/globals.css`. The official PNG is in `public/logos/`. Its sampled cranberry is `#D22163`. The darker interface cranberry is `#BC1653`.
+- Theme variables are in `src/app/(public)/globals.css`. The official PNG is in `public/logos/`. Its sampled cranberry is `#D22163`. The darker interface cranberry is `#BC1653`.
 
 ## Hero photo carousel
 
@@ -91,6 +91,18 @@ The server-side event repository is the boundary for replacing the current data 
 The homepage and About page are ready for local review. Some photo slots and event previews are marked as placeholders. The About page lists the executive team and includes the club’s contact email. Membership and the event-list link point to the club’s Rubric URL. Verify the public Rubric flow before launch.
 
 Planned additions include event details, a project gallery, volunteer opportunities, announcements, and contact information. Membership can continue through Rubric. Member resources and ClubRunner integration can be evaluated separately.
+
+## Local administration workspace
+
+Start the normal development server and open [the dashboard](http://127.0.0.1:3001/admin). The development script binds to loopback. The admin server boundary also requires development mode and a loopback host. A scoped request guard returns 404 for production admin URLs, including client navigation requests. The local workspace label represents the preview environment.
+
+Public pages use the `(public)` route group and admin has its own root layout. Both keep their existing URL conventions. The overview reads the current executive roster, event repository, yearbook catalog, club resources, and on-disk media inventory. Upcoming totals exclude development event examples. Section links reserve editor destinations. Draft counts reflect current records, while the activity panel awaits revision storage.
+
+### Before connecting a backend
+
+- Select an identity provider and define how invitations are issued, accepted, revoked, and transferred between executive terms. Require authenticator-app MFA using TOTP, with a recovery process. Enforce roles and MFA on the server for every protected read and write, including previews and assets that are private.
+- Choose the content store and media storage. Preserve existing stable IDs and event slugs. Define drafts, approvals, published snapshots and revision restoration before introducing editing. Keep schema-controlled content and visibility separate from the public components that control layout and motion.
+- Decide who can edit, approve, publish, restore or manage access. Record these actions in a durable audit history. Connect integrations through scoped server-side credentials and keep synchronized data separate from intentional editorial overrides.
 
 ## Deployment
 
